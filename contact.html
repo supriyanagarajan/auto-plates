@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Auto Plates – House of Plating, Coimbatore</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+ <!-- Navigation with Taller Header so Slogan Stays Cleanly Inside -->
+    <header>
+    <div class="container nav-wrap" style="height: 105px;">
+      <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+        <img src="logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
+          Precision Plating. Built to Endure.
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <a href="tel:+919443890118" class="btn-primary">Call Now</a>
+    </div>
+  </header>
+
+  <!-- Page Banner with dark-bg.png -->
+  <section class="hero" style="padding: 64px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('dark-bg.png'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="badge">Get in Touch • Coimbatore</span>
+      <h1>Contact Auto Plates</h1>
+      <p style="margin-bottom: 0;">Reach out to our Office or Factory unit in Chinnavedampatti for Hard Chromium Plating and Buffing quotes.</p>
+    </div>
+  </section>
+
+  <!-- Balanced 2-Column Contact Section on dark-bg.png Background -->
+  <section class="section dark-industrial-area">
+    <div class="container grid-2" style="align-items: stretch;">
+      
+      <!-- Left Column: Send an Enquiry Form -->
+      <form onsubmit="sendEnquiry(event)" class="card" style="display: flex; flex-direction: column; justify-content: space-between; color: #0f172a;">
+
+        <div>
+          <h3 style="margin-bottom: 16px; color: #0f172a;">Send an Enquiry</h3>
+          
+          <label>Your Name / Company *</label>
+          <input type="text" name="Name" placeholder="Enter your name or company" required />
+
+          <label>Phone Number *</label>
+          <input type="tel" name="Phone" placeholder="Enter your mobile number" required />
+
+          <!-- 1st Dropdown -->
+          <label>Enquiry Type *</label>
+          <select id="enquiry-type" name="Enquiry_Type" onchange="updateOptions()" required>
+            <option value="">-- Select Service or Product --</option>
+            <option value="Service">Service</option>
+            <option value="Product">Product</option>
+          </select>
+
+          <!-- 2nd Dropdown (Dynamic) -->
+          <label id="sub-label">Select Service / Product *</label>
+          <select id="sub-options" name="Selected_Item" required>
+            <option value="">-- First choose Service or Product above --</option>
+          </select>
+
+          <label>Specifications (Material, Dimensions, Quantity) *</label>
+          <textarea name="Message" rows="4" placeholder="Describe part size, plating thickness, or batch quantity..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Submit Enquiry</button>
+      </form>
+
+      <!-- Right Column: Direct Contact + Both Location Cards -->
+      <div style="display: flex; flex-direction: column; gap: 18px; justify-content: space-between;">
+        
+        <!-- Card 1: Direct Contact Numbers -->
+        <div class="card" style="color: #0f172a;">
+          <div class="section-tag" style="margin-bottom: 4px;">Direct Communication</div>
+          <h3 style="margin-bottom: 12px; color: #0f172a;">Get in Touch Directly</h3>
+          <p style="margin-bottom: 8px; font-size: 14px; color: #334155;">
+            <strong>Proprietor:</strong> Mr. N. Jayakumar
+          </p>
+          <p style="margin-bottom: 8px; font-size: 14px; color: #334155;">
+            <strong>Factory Mobile / WhatsApp:</strong> <a href="tel:+919443890118" style="color:#d97706; font-weight:700;">+91 94438 90118</a><br />
+            <strong>Office Landline:</strong> <a href="tel:04224722804" style="color:#d97706; font-weight:700;">0422-4722804</a>
+          </p>
+          <p style="margin-bottom: 0; font-size: 14px; color: #334155;">
+            <strong>Email:</strong> <a href="mailto:autoplatescbe@gmail.com" style="color:#d97706; font-weight:700;">autoplatescbe@gmail.com</a>
+          </p>
+        </div>
+
+        <!-- Card 2: Office Address -->
+        <div class="card" style="color: #0f172a;">
+          <div class="section-tag" style="margin-bottom: 4px;">Unit 1 • Registered Office</div>
+          <h4 style="font-size: 17px; color: #0f172a; margin-bottom: 6px;">Om Sakthi Nagar, Chinnavedampatti</h4>
+          <p style="font-size: 13px; color: #475569; margin-bottom: 14px;">
+            SF No. 137/2, Site No. 5, Om Sakthi Nagar, Chinnavedampatti, Coimbatore – 641049.
+          </p>
+          <a href="https://google.com" target="_blank" class="btn-dark" style="font-size: 13px; padding: 8px 14px;">
+  Open Office in Google Maps ↗
+</a>
+
+        </div>
+
+        <!-- Card 3: Factory Address -->
+        <div class="card" style="color: #0f172a;">
+          <div class="section-tag" style="margin-bottom: 4px;">Unit 2 • Plating &amp; Buffing Factory</div>
+          <h4 style="font-size: 17px; color: #0f172a; margin-bottom: 6px;">Jaganathan Industrial Estate</h4>
+          <p style="font-size: 13px; color: #475569; margin-bottom: 14px;">
+            SF No. 7/4, Jaganathan Industrial Estate (Chaitanya School Road Last), Chinnavedampatti, Coimbatore – 641049.
+          </p>
+          <a href="https://google.com" target="_blank" class="btn-dark" style="font-size: 13px; padding: 8px 14px; display: inline-block;">
+  Open Factory in Google Maps ↗
+</a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Standard Footer -->
+  <footer>
+    <div class="container">
+      <div>© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
+      <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
+    </div>
+  </footer>
+
+  <!-- Dependent Dropdown Script -->
+  <script>
+    const optionsData = {
+      Service: [
+        "Hard Chromium",
+        "Buffing"
+      ],
+      Product: [
+        "Textile Components",
+        "Compressor Shaft",
+        "Submersible Pump Sleeve",
+        "Rig Hydraulic Pistons",
+        "Automobile Components",
+        "Printing Machinery",
+        "Jewellery Machine Dies & Spares"
+      ]
+    };
+
+    function updateOptions() {
+      const typeSelect = document.getElementById("enquiry-type");
+      const subSelect = document.getElementById("sub-options");
+      const subLabel = document.getElementById("sub-label");
+      const selectedType = typeSelect.value;
+
+      subSelect.innerHTML = "";
+
+      if (selectedType && optionsData[selectedType]) {
+        subLabel.textContent = "Select " + selectedType + " *";
+        optionsData[selectedType].forEach(item => {
+          const option = document.createElement("option");
+          option.value = item;
+          option.textContent = item;
+          subSelect.appendChild(option);
+        });
+      } else {
+        subLabel.textContent = "Select Service / Product *";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = "-- First choose Service or Product above --";
+        subSelect.appendChild(defaultOpt);
+      }
+    }
+  </script>
+
+</body>
+</html>

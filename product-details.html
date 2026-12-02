@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Specifications | Auto Plates – House of Plating</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <!-- Navigation with Taller Header so Slogan Stays Cleanly Inside -->
+    <header>
+    <div class="container nav-wrap" style="height: 105px;">
+      <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+        <img src="logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
+          Precision Plating. Built to Endure.
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="contact.html" class="btn-primary">Get a Quote</a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Banner with dark-bg.png -->
+  <section class="hero" style="padding: 48px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('dark-bg.png'); background-size: cover; background-position: center;">
+    <div class="container">
+      <a href="products.html" style="color: #fbbf24; font-size: 13px; font-weight: 700;">← Back to All Products</a>
+      <h1 id="detail-title" style="margin-top: 8px; margin-bottom: 0; font-size: 32px;">Product Details</h1>
+    </div>
+  </section>
+
+  <!-- Detailed Product View on dark-bg.png Background -->
+  <section class="section dark-industrial-area">
+    <div class="container grid-2" style="align-items: start;">
+      
+      <!-- Left Card: Product Image -->
+      <div class="card" style="padding: 12px; background: #ffffff;">
+        <img id="detail-image" src="textile.png" alt="Product Image" style="width: 100%; height: 360px; object-fit: cover; border-radius: 6px; background: #0f172a; display: block;" />
+      </div>
+
+      <!-- Right Card: Technical Specifications -->
+      <div class="card" style="color: #0f172a;">
+        <div id="detail-category" class="section-tag">Category</div>
+        <h2 id="detail-heading" style="font-size: 26px; color: #0f172a; margin: 6px 0 14px;">Product Name</h2>
+        <p id="detail-desc" style="color: #475569; font-size: 15px; margin-bottom: 20px;"></p>
+
+        <h4 style="font-size: 15px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 12px;">
+          Technical Specifications &amp; Highlights
+        </h4>
+        <ul id="detail-specs" style="padding-left: 18px; color: #334155; font-size: 14px; line-height: 1.9; margin-bottom: 24px;"></ul>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a id="detail-whatsapp" href="#" target="_blank" class="btn-primary">Enquire on WhatsApp</a>
+          <a href="contact.html" class="btn-dark">Request Custom Quote</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Standard Footer -->
+  <footer>
+    <div class="container">
+      <div>© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
+      <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
+    </div>
+  </footer>
+
+  <!-- Dynamic Product Loader (Uses .png Images & ://whatsapp.com) -->
+  <script>
+    const catalog = {
+      "textile": {
+        category: "Textile Machinery Components",
+        title: "Textile Components",
+        image: "textile.png",
+        desc: "Precision hard chromium plating and mirror buffing for textile spinning, weaving, and winding components. Engineered to resist yarn abrasion and prevent fiber snagging during continuous 24/7 mill operation.",
+        specs: [
+          "Treatment: Hard Chromium Plating & Precision Buffing",
+          "Components: Guide rollers, tension rods, drums, and spinning shafts",
+          "Key Benefit: Ultra-low friction and superior wear resistance against synthetic & cotton yarns",
+          "Experience: 25+ years serving Coimbatore's textile machinery OEMs"
+        ]
+      },
+      "compressor": {
+        category: "Air & Gas Compressor Parts",
+        title: "Compressor Shaft",
+        image: "compressor.png",
+        desc: "High-accuracy hard chromium plating and cylindrical buffing for rotary and reciprocating compressor shafts, ensuring tight seal contact and minimal journal wear.",
+        specs: [
+          "Treatment: Uniform Hard Chromium Deposit & Super-Finish Buffing",
+          "Dimensional Accuracy: Tight tolerance control for bearing & seal seats",
+          "Key Benefit: Prevents scoring, galling, and premature oil-seal failure",
+          "Capability: Both new OEM shafts and worn shaft reclamation"
+        ]
+      },
+      "pump-sleeve": {
+        category: "Submersible & Centrifugal Pumps",
+        title: "Submersible Pump Sleeve",
+        image: "pump-sleeve.png",
+        desc: "Heavy-duty hard chromium plated and mirror-buffed pump sleeves designed to protect submersible motor shafts against abrasive sand, silt, and continuous underwater friction.",
+        specs: [
+          "Treatment: High-Density Hard Chromium Plating & Mirror Buffing",
+          "Applications: Agricultural, domestic, and industrial submersible pump sets",
+          "Key Benefit: Exceptional corrosion and sand-abrasion resistance",
+          "Supply: Custom sizes and batch job-work processing"
+        ]
+      },
+      "rig-piston": {
+        category: "Drilling & Borewell Hydraulic Systems",
+        title: "Rig Hydraulic Pistons",
+        image: "piston.png",
+        desc: "Thick-deposit hard chromium plating and precision buffing for borewell rig hydraulic cylinders and piston rods operating under extreme hydraulic pressure and rugged outdoor environments.",
+        specs: [
+          "Treatment: Heavy-Duty Hard Chromium Plating & Precision Buffing",
+          "Applications: Water-well drilling rigs, mining rigs, and earthmoving cylinders",
+          "Key Benefit: High impact resistance, zero hydraulic fluid leakage, and long seal life",
+          "Turnaround: Fast job-work processing at our Chinnavedampatti factory"
+        ]
+      },
+      "automobile": {
+        category: "Automotive & Ancillary Components",
+        title: "Automobile Components",
+        image: "automobile.png",
+        desc: "Precision hard chromium electroplating and buffing for critical automotive parts including shock absorber rods, kingpins, valve stems, and transmission shafts.",
+        specs: [
+          "Treatment: Hard Chromium Plating & Controlled Surface Buffing",
+          "Quality Control: Consistent deposit thickness across high-volume batches",
+          "Key Benefit: Superior fatigue strength, low friction, and corrosion durability",
+          "Standards: Custom OEM specifications supported"
+        ]
+      },
+      "printing": {
+        category: "Printing & Packaging Machinery",
+        title: "Printing Machinery",
+        image: "printing.png",
+        desc: "Mirror-buffed hard chromium plating for offset, flexographic, and gravure printing cylinders and guide rollers to ensure flawless ink transfer and scratch-free web handling.",
+        specs: [
+          "Treatment: Optical-Grade Mirror Buffing & Hard Chromium Plating",
+          "Components: Impression cylinders, anilox/ink rollers, and chill rolls",
+          "Key Benefit: Ultra-smooth surface finish preventing ink buildup and roller wear",
+          "Precision: Uniform concentricity and zero surface pinholes"
+        ]
+      },
+      "jewellery-dies": {
+        category: "Jewellery Making Machinery",
+        title: "Jewellery Machine Dies & Spares",
+        image: "jewellery.png",
+        desc: "Ultra-high-luster hard chromium plating and micro-buffing for jewellery forming dies, bangles/chain rollers, and precision spares so precious metals emerge with a brilliant mirror finish.",
+        specs: [
+          "Treatment: Micro-Smooth Hard Chromium Plating & Mirror Buffing",
+          "Components: Forming dies, embossing rollers, and precision machine spares",
+          "Key Benefit: Scratch-free metal forming and long die life without re-polishing",
+          "Accuracy: Preserves fine engraving and sharp die edges"
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const itemKey = params.get("item") || "textile";
+    const product = catalog[itemKey] || catalog["textile"];
+
+    document.getElementById("detail-title").textContent = product.title;
+    document.getElementById("detail-category").textContent = product.category;
+    document.getElementById("detail-heading").textContent = product.title;
+    document.getElementById("detail-image").src = product.image;
+    document.getElementById("detail-image").alt = product.title;
+    document.getElementById("detail-desc").textContent = product.desc;
+
+    const specsList = document.getElementById("detail-specs");
+    product.specs.forEach(spec => {
+      const li = document.createElement("li");
+      li.textContent = spec;
+      specsList.appendChild(li);
+    });
+
+            document.getElementById("detail-whatsapp").href =
+      `whatsapp://send?phone=919842243118&text=${encodeURIComponent("Hello Auto Plates, I would like a quote and details for: " + product.title)}`;
+  </script>
+
+</body>
+</html>
+

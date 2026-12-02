@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Hard Chromium Plating &amp; Buffing – Auto Plates</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Service Card with Side Image & Clean Layout */
+    .service-feature-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .service-feature-img {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      object-fit: cover;
+      display: block;
+      border-right: 4px solid #eab308;
+    }
+    .service-feature-body {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 768px) {
+      .service-feature-card {
+        grid-template-columns: 1fr;
+      }
+      .service-feature-img {
+        height: 220px;
+        border-right: none;
+        border-bottom: 4px solid #eab308;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation with Taller Header so Slogan Stays Cleanly Inside -->
+    <header>
+    <div class="container nav-wrap" style="height: 105px;">
+      <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+        <img src="logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
+          Precision Plating. Built to Endure.
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="contact.html" class="btn-primary">Get a Quote</a>
+    </div>
+  </header>
+
+  <!-- Page Banner with Background Image -->
+  <section class="hero" style="padding: 64px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('dark-bg.png'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="badge">25+ Years of Surface Engineering</span>
+      <h1>Our Core Services</h1>
+      <p style="margin-bottom: 0;">Precision Hard Chromium Plating and Industrial Buffing engineered for maximum durability and mirror-grade finishes.</p>
+    </div>
+  </section>
+
+  <!-- Services Section with Industrial Background -->
+  <section class="section dark-industrial-area">
+    <div class="container" style="display: flex; flex-direction: column; gap: 28px;">
+      
+      <!-- Service 1: Hard Chromium -->
+      <div class="service-feature-card">
+        <img src="hard-chrome.png" alt="Hard Chromium Plating" class="service-feature-img" />
+        <div class="service-feature-body">
+          <div class="section-tag">Core Specialty • 25+ Years Expertise</div>
+          <h3 style="font-size: 24px; color: #0f172a; margin: 4px 0 12px;">Hard Chromium Plating</h3>
+          <p style="color: #475569; margin-bottom: 14px;">
+            Our industrial hard chromium electroplating process deposits a dense, ultra-hard chromium layer onto precision shafts, sleeves, hydraulic pistons, and dies. Engineered to maximize wear resistance, lower sliding friction, and restore worn cylindrical dimensions.
+          </p>
+          <p style="color: #334155; font-size: 14px; margin-bottom: 20px;">
+            <strong>Applications:</strong> Textile components, compressor shafts, submersible pump sleeves, rig hydraulic pistons, automobile components, printing machinery, and jewellery machine dies.<br />
+            <strong>Key Benefits:</strong> High surface hardness, superior corrosion protection, and extended working life.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+           <a href="whatsapp://send?phone=919842243118&text=Hello%20Auto%20Plates%2C%20I%20need%20a%20quote%20for%20Hard%20Chromium%20Plating." class="btn-primary">Enquire via WhatsApp</a>
+            <a href="products.html" class="btn-dark">View Plated Products →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2: Buffing -->
+      <div class="service-feature-card">
+        <img src="buffing.png" alt="Industrial Buffing" class="service-feature-img" />
+        <div class="service-feature-body">
+          <div class="section-tag">Surface Finishing • Mirror Polish</div>
+          <h3 style="font-size: 24px; color: #0f172a; margin: 4px 0 12px;">Industrial Buffing</h3>
+          <p style="color: #475569; margin-bottom: 14px;">
+            Precision pre-plate and post-plate mechanical buffing and super-finishing services designed to eliminate micro-roughness, reduce seal wear, and achieve a mirror-bright surface finish.
+          </p>
+          <p style="color: #334155; font-size: 14px; margin-bottom: 20px;">
+            <strong>Applications:</strong> Printing rollers, hydraulic piston rods, jewellery dies, pump sleeves, and precision cylindrical parts.<br />
+            <strong>Key Benefits:</strong> Ultra-low Ra surface roughness, minimal friction, and uniform chromium adhesion.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="whatsapp://send?phone=919842243118&text=Hello%20Auto%20Plates%2C%20I%20need%20a%20quote%20for%20Industrial%20Buffing." class="btn-primary">Enquire via WhatsApp</a>
+            <a href="contact.html" class="btn-dark">Send Part Drawings</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Standard Footer -->
+  <footer>
+    <div class="container">
+      <div>© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
+      <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
+    </div>
+  </footer>
+
+</body>
+</html>
