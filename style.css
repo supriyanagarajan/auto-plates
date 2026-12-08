@@ -399,3 +399,22 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   color: #d97706;
   font-weight: 800;
 }
+/* Keep Top Navigation Links & CTA Button on One Crisp Single Line */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.main-nav a {
+  white-space: nowrap;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+header .btn-primary {
+  white-space: nowrap;
+  padding: 10px 18px;
+}
+header .logo img {
+  width: 245px !important;
+}
