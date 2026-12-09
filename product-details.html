@@ -40,15 +40,16 @@
 
   <!-- Detailed Product View on dark-bg.png Background -->
   <section class="section dark-industrial-area">
-    <div class="container grid-2" style="align-items: start;">
+        <div class="container grid-2" style="align-items: stretch;">
       
-      <!-- Left Card: Product Image -->
-      <div class="card" style="padding: 12px; background: #ffffff;">
-        <img id="detail-image" src="textile.png" alt="Product Image" style="width: 100%; height: 360px; object-fit: cover; border-radius: 6px; background: #0f172a; display: block;" />
+      <!-- Left Card: Fixed Uniform Image Size Across All 8 Products -->
+      <div class="card" style="padding: 12px; background: #ffffff; height: 444px; overflow: hidden;">
+        <img id="detail-image" src="textile.png" alt="Product Image" style="width: 100%; height: 420px; object-fit: cover; object-position: center; border-radius: 6px; background: #0f172a; display: block;" />
       </div>
 
-      <!-- Right Card: Technical Specifications -->
-      <div class="card" style="color: #0f172a;">
+      <!-- Right Card: Matches Exact 444px Height -->
+      <div class="card" style="color: #0f172a; min-height: 444px; display: flex; flex-direction: column; justify-content: space-between;">
+
         <div id="detail-category" class="section-tag">Category</div>
         <h2 id="detail-heading" style="font-size: 26px; color: #0f172a; margin: 6px 0 14px;">Product Name</h2>
         <p id="detail-desc" style="color: #475569; font-size: 15px; margin-bottom: 20px;"></p>
@@ -161,7 +162,20 @@
           "Key Benefit: Scratch-free metal forming and long die life without re-polishing",
           "Accuracy: Preserves fine engraving and sharp die edges"
         ]
+      },
+        "car-wash-plunger": {
+        category: "High-Pressure Washing Pumps",
+        title: "Car-Wash Plunger",
+        image: "car-wash-plunger.png",
+        desc: "Precision hard chromium plated and optical-grade mirror-buffed pump plungers designed for high-pressure car wash and industrial triplex plunger pumps. Built to withstand continuous high-PSI water pressure and detergent exposure without scoring.",
+        specs: [
+          "Treatment: High-Hardness Hard Chromium Plating & Mirror Buffing",
+          "Applications: Commercial car-wash pumps, pressure washers, and triplex plunger pumps",
+          "Key Benefit: Zero water-seal leakage, superior corrosion resistance, and long plunger service life",
+          "Supply: Custom diameters, lengths, and OEM batch job-work supported"
+        ]
       }
+
     };
 
     const params = new URLSearchParams(window.location.search);
@@ -173,6 +187,22 @@
     document.getElementById("detail-heading").textContent = product.title;
     document.getElementById("detail-image").src = product.image;
     document.getElementById("detail-image").alt = product.title;
+        // Increase image box size ONLY for Rig Hydraulic Pistons
+    if (itemKey === "rig-piston") {
+      const imgEl = document.getElementById("detail-image");
+      imgEl.style.height = "450px";
+      imgEl.style.objectFit = "contain";
+      imgEl.style.backgroundColor = "#f8fafc";
+      imgEl.parentElement.style.height = "auto";
+    }
+
+        // Increase image size ONLY for Rig Hydraulic Pistons and Jewellery Machine Dies
+    if (itemKey === "rig-piston" || itemKey === "jewellery-dies") {
+      const imgEl = document.getElementById("detail-image");
+      imgEl.style.height = "460px";
+      imgEl.parentElement.style.height = "auto";
+    }
+
     document.getElementById("detail-desc").textContent = product.desc;
 
     const specsList = document.getElementById("detail-specs");

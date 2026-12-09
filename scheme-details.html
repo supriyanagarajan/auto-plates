@@ -9,8 +9,6 @@
 </head>
 <body>
 
-
-
   <!-- Navigation with Logo & Slogan -->
   <header>
     <div class="container nav-wrap" style="height: auto; padding: 12px 0;">
@@ -40,46 +38,68 @@
     </div>
   </section>
 
-  <!-- Full Scheme Details Content -->
-  <section class="section dark-industrial-area">
-    <div class="container grid-2" style="align-items: start;">
+    <!-- Balanced 2-Column Scheme Details Content -->
+  <section class="section dark-industrial-area" style="padding: 44px 0;">
+    <div class="container" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch;">
 
-      <!-- Left Card: Key Financial & Eligibility Highlights -->
-      <div class="card" style="color: #0f172a; border-top: 4px solid #eab308;">
-        <div id="scheme-tag" class="section-tag">Govt. Subsidy Scheme</div>
-        <h2 id="scheme-heading" style="font-size: 24px; color: #0f172a; margin: 6px 0 12px;">Scheme Name</h2>
-        <p id="scheme-overview" style="color: #475569; font-size: 14.5px; margin-bottom: 18px;"></p>
+      <!-- Left Column: Scheme Overview + Key Eligibility Highlights -->
+      <div class="card" style="color: #0f172a; border-top: 4px solid #eab308; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div id="scheme-tag" class="section-tag">Govt. Subsidy Scheme</div>
+          <h2 id="scheme-heading" style="font-size: 23px; color: #0f172a; margin: 4px 0 10px; line-height: 1.3;">Scheme Name</h2>
+          <p id="scheme-overview" style="color: #475569; font-size: 14px; line-height: 1.65; margin-bottom: 18px;"></p>
 
-        <h4 style="font-size: 15px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 12px;">
-          Key Eligibility &amp; Subsidy Highlights
-        </h4>
-        <ul id="scheme-highlights" style="padding-left: 18px; color: #334155; font-size: 14px; line-height: 1.9; margin-bottom: 0;"></ul>
+          <h4 style="font-size: 15px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 12px;">
+            Key Eligibility &amp; Subsidy Highlights
+          </h4>
+          <ul id="scheme-highlights" style="padding-left: 18px; color: #334155; font-size: 14px; line-height: 1.9; margin-bottom: 0;"></ul>
+        </div>
+
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 14px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        
+        </div>
       </div>
 
-      <!-- Right Card: Required Documents Checklist & DIC Contact -->
-      <div style="display: flex; flex-direction: column; gap: 20px;">
-        <div class="card" style="color: #0f172a; border-top: 4px solid #0f172a;">
+      <!-- Right Column: Required Documents + Resource Person Card -->
+      <div style="display: flex; flex-direction: column; gap: 20px; justify-content: space-between;">
+        
+        <!-- Top Box: Required Documents Checklist -->
+        <div class="card" style="color: #0f172a; border-top: 4px solid #0f172a; padding: 24px;">
           <div class="section-tag" style="margin-bottom: 4px;">Application Checklist</div>
-          <h3 style="font-size: 20px; color: #0f172a; margin-bottom: 12px;">Required Documents</h3>
-          <ul id="scheme-documents" style="padding-left: 18px; color: #334155; font-size: 14px; line-height: 1.9; margin-bottom: 18px;"></ul>
-          <a href="schemes.html" class="btn-dark" style="display: inline-block;">← View Other Schemes</a>
+          <h3 style="font-size: 19px; color: #0f172a; margin-bottom: 10px;">Required Documents</h3>
+          <ul id="scheme-documents" style="padding-left: 18px; color: #334155; font-size: 13.5px; line-height: 1.8; margin-bottom: 16px;"></ul>
+          <a href="schemes.html" class="btn-dark" style="display: inline-block; font-size: 13px; padding: 9px 16px;">← View Other Schemes</a>
         </div>
 
-        <div class="card" style="background: #0f172a; color: #ffffff; border: 1px solid #334155; border-left: 5px solid #eab308;">
-          <div style="font-size: 11px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px;">
-            Coimbatore Guidance Office
+        <!-- Bottom Box: Resource Person PRABHU & DIC Coimbatore -->
+        <div class="card" style="background: #0f172a; color: #ffffff; border: 1px solid #334155; border-left: 5px solid #eab308; padding: 20px 22px;">
+          <div style="font-size: 11px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;">
+            Coimbatore Scheme Assistance
           </div>
-          <h4 style="font-size: 16px; color: #ffffff; margin-bottom: 6px;">District Industries Centre (DIC), Coimbatore</h4>
-          <p style="font-size: 13px; color: #cbd5e1; line-height: 1.65; margin-bottom: 0;">
+
+          <div style="background: #1e293b; border: 1px solid #eab308; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <div style="font-size: 10px; color: #fde047; text-transform: uppercase; font-weight: 700;">District Resource Person</div>
+              <div style="font-size: 17px; font-weight: 800; color: #ffffff;">PRABHU</div>
+            </div>
+            <a href="tel:+918110012816" style="font-size: 15px; font-weight: 800; color: #fbbf24; text-decoration: none;">
+              📞 +91 81100 12816
+            </a>
+          </div>
+
+          <div style="font-size: 12.5px; color: #cbd5e1; line-height: 1.65; border-top: 1px solid #334155; padding-top: 10px;">
+            <strong style="color: #ffffff;">District Industries Centre (DIC), Coimbatore</strong><br />
             No. 2, Raja Street, Coimbatore – 641001<br />
             <strong>Phone:</strong> 0422-2391678, 2397311, 89255-33936<br />
-            <strong>Email:</strong> cbedic@gmail.com
-          </p>
+            <strong>Email:</strong> <a href="mailto:cbedic@gmail.com" style="color: #fbbf24; font-weight: 700;">cbedic@gmail.com</a>
+          </div>
         </div>
+
       </div>
 
     </div>
   </section>
+
 
   <!-- Standard Footer -->
   <footer>

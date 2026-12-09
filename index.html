@@ -44,43 +44,56 @@
   </header>
 
 
-  <!-- Hero Section -->
-     <!-- Hero Section -->
-  <section class="hero hero-with-bg">
+    <!-- Unified Hero Banner + 4 Stat Cards on hero-bg.png -->
+  <section class="hero" style="
+    padding: 64px 0 48px;
+    background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('hero-bg.png');
+    background-size: cover;
+    background-position: center;
+  ">
     <div class="container">
-      <span class="badge">House of Plating • 25+ Years of Industrial Excellence in Coimbatore</span>
-      <h1>Precision Hard Chromium Plating &amp; Industrial Buffing Solutions</h1>
-      <p>
-        Delivering high-wear hard chromium coating and mirror-grade buffing for textile, submersible pump, hydraulic, automotive, printing, and jewellery die industries across Coimbatore.
-      </p>
-      <div class="hero-btns">
-        <a href="services.html" class="btn-primary">Explore Our Services</a>
-        <a href="products.html" class="btn-outline">View All Products</a>
+      
+      <!-- Top Part: Headline, Description & Buttons -->
+      <div style="max-width: 720px; margin-bottom: 44px;">
+        <span class="badge">25+ Years of Industrial Excellence • Coimbatore</span>
+        <h1>Precision Hard Chromium Plating &amp; Industrial Buffing Solutions</h1>
+        <p style="margin-bottom: 24px;">
+          Delivering high-wear hard chromium coating and mirror-grade buffing for textile, submersible pump, hydraulic, automotive, printing, and jewellery die industries across Coimbatore.
+        </p>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="services.html" class="btn-primary">Explore Our Services</a>
+          <a href="products.html" class="btn-dark">View All Products</a>
+        </div>
       </div>
+
+      <!-- Bottom Part (Same Container & Background): 4 Bouncing Stat Boxes -->
+      <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;">
+        
+        <div class="stat-box" style="background: rgba(255, 255, 255, 0.96); border-radius: 10px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);">
+          <div style="font-size: 28px; font-weight: 800; color: #dc2626; margin-bottom: 4px;">300+</div>
+          <div style="font-size: 11px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.6px;">Customers</div>
+        </div>
+
+        <div class="stat-box" style="background: rgba(255, 255, 255, 0.96); border-radius: 10px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);">
+          <div style="font-size: 28px; font-weight: 800; color: #dc2626; margin-bottom: 4px;">25+ Years</div>
+          <div style="font-size: 11px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.6px;">Industry Experience</div>
+        </div>
+
+        <div class="stat-box" style="background: rgba(255, 255, 255, 0.96); border-radius: 10px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);">
+          <div style="font-size: 28px; font-weight: 800; color: #dc2626; margin-bottom: 4px;">24–48 Hrs</div>
+          <div style="font-size: 11px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.6px;">Fast Job-Work Turnaround</div>
+        </div>
+
+        <div class="stat-box" style="background: rgba(255, 255, 255, 0.96); border-radius: 10px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);">
+          <div style="font-size: 28px; font-weight: 800; color: #dc2626; margin-bottom: 4px;">100%</div>
+          <div style="font-size: 11px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.6px;">Precision Quality Standard</div>
+        </div>
+
+      </div>
+
     </div>
   </section>
 
-  <!-- Reference Style 1: Dark Navy Stats Banner -->
-  <section class="stats-banner">
-    <div class="container stats-grid">
-      <div class="stat-box">
-        <div class="stat-value">300+</div>
-        <div class="stat-caption">Customers</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-value">25+ Years</div>
-        <div class="stat-caption">Industry Experience</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-value">24–48 Hrs</div>
-        <div class="stat-caption">Fast Job-Work Turnaround</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-value">100%</div>
-        <div class="stat-caption">Precision Quality Standard</div>
-      </div>
-    </div>
-  </section>
   <!-- Dark Industrial Background Wrapper (Uses dark-bg.jpg) -->
   <div class="dark-industrial-area">
 
@@ -195,6 +208,19 @@
               <p>Ultra-smooth hard chrome dies and spares for jewellery forming.</p>
             </div>
           </a>
+                <!-- 8. Car-Wash Plunger (Clickable to Product Details) -->
+      <a href="product-details.html?item=car-wash-plunger" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+        <img src="car-wash-plunger.png" alt="Car-Wash Plunger" class="product-split-img" />
+        <div class="product-split-body" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h4>Car-Wash Plunger</h4>
+            <p style="margin-bottom: 16px;">Mirror-buffed hard chromium plated pump plungers engineered to resist.</p>
+          </div>
+        </div>
+      </a>
+
+      </div>
+
 
         </div>
 
@@ -204,29 +230,49 @@
 
   
 
-     <!-- Executive Navy & Gold CTA Banner (Replaces Loud Yellow Box) -->
-  <section style="background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%); padding: 48px 0; color: #ffffff; border-top: 3px solid #f59e0b; border-bottom: 1px solid #1e293b;">
-    <div class="container cta-wrap">
-      <div>
-        <span style="color: #fbbf24; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px;">
-          Ready for Job Work &amp; Bulk Orders
-        </span>
-        <h3 style="font-size: 24px; font-weight: 800; color: #ffffff; margin-bottom: 4px;">
-          Have parts ready for Hard Chromium Plating or Buffing?
-        </h3>
-        <p style="font-size: 14px; color: #cbd5e1; margin: 0;">
-          Contact Mr. N. Jayakumar directly for batch pricing and lead times.
+       <!-- Single Unified Bottom Section (Plating Quote + Govt. Schemes Info Together) -->
+  <section style="background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%); padding: 52px 0; color: #ffffff;">
+    <div class="container">
+      
+      <!-- Top Row: Main Plating & Buffing Quote CTA -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.18);">
+        <div>
+          <h2 style="font-size: 26px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">
+            Have parts ready for hard chromium plating or buffing?
+          </h2>
+          <p style="font-size: 14.5px; color: #e2e8f0; margin-bottom: 0;">
+            Call our factory team directly or send your specifications for a fast job-work quotation.
+          </p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="tel:+919842243118" style="background: #ffffff; color: #0f172a; padding: 11px 18px; border-radius: 6px; font-weight: 800; font-size: 14px; text-decoration: none;">
+            📞 +91 98422 43118
+          </a>
+          <a href="contact.html" class="btn-primary" style="padding: 11px 20px; font-size: 14px;">
+            Request Quote
+          </a>
+        </div>
+      </div>
+
+            <!-- Bottom Row (Same Section, Subtle Divider): Govt. Schemes Link -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 22px;">
+        <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 0;">
+          <span style="color: #fbbf24; font-weight: 800; text-transform: uppercase; font-size: 11px; letter-spacing: 0.6px; margin-right: 8px;">MSME Resource:</span>
+          Looking to expand your workshop or buy new machinery? Check <strong style="color: #ffffff;">NEEDS, PMEGP &amp; AABCS</strong> subsidy schemes (DIC Coimbatore).
         </p>
+        <a href="schemes.html" style="color: #fbbf24; font-weight: 800; font-size: 13.5px; text-decoration: none; white-space: nowrap;">
+          Explore Govt. Schemes →
+        </a>
       </div>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="tel:+919443890118" class="btn-primary">📞 Call +91 94438 90118</a>
-        <a href="contact.html" class="btn-outline">Send Enquiry →</a>
-      </div>
+
     </div>
   </section>
 
+  <!-- Full-Width Footer Directly Touching the Blue Section (Zero White Gap) -->
+  <footer style="width: 100%; background: #090e1a; padding: 44px 0 20px; margin: 0; border-top: 1px solid #1e293b;">
+    <div class="container" style="display: block;">
 
-    <!-- Professional 4-Column Footer (Includes Office & Factory Addresses) -->
+       <!-- Professional 4-Column Footer (Includes Office & Factory Addresses) -->
   <footer style="background: #020617; color: #cbd5e1; padding: 52px 0 24px; font-size: 13px; border-top: 1px solid #1e293b;">
     <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 36px;">
       
@@ -275,7 +321,7 @@
           </a>
 
           <!-- Instagram -->
-          <a href="YOUR_INSTAGRAM_LINK" target="_blank" rel="noreferrer" title="Instagram"
+          <a href="https://www.instagram.com/autoplates" target="_blank" rel="noreferrer" title="Instagram"
              style="width: 34px; height: 34px; border-radius: 6px; background: #1e293b; color: #f472b6; display: flex; align-items: center; justify-content: center; border: 1px solid #334155;">
             <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
           </a>
