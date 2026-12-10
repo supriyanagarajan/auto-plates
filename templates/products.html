@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | Auto Plates – House of Plating, Coimbatore</title>
+  <link rel="icon" type="image/png" href="/static/logo.png" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    .product-split-card .product-split-img {
+      height: 300px !important;
+      object-fit: cover;
+      object-position: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation with Logo & Slogan -->
+  <header>
+    <div class="container nav-wrap" style="height: 105px;">
+      <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+        <img src="/static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
+          Precision Plating. Built to Endure.
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="schemes.html">Information</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="contact.html" class="btn-primary">Get a Quote</a>
+    </div>
+  </header>
+
+  <!-- Page Banner with dark-bg.png -->
+  <section class="hero" style="padding: 64px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('/static/dark-bg.png'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="badge">Precision Plated &amp; Buffed Components</span>
+      <h1>Products &amp; Plated Components</h1>
+      <p style="margin-bottom: 0;">Explore our precision hard chromium plated and mirror-buffed components across {{ products.count }} industrial sectors.</p>
+    </div>
+  </section>
+
+  <!-- Dynamic Products Grid Connected to Django Admin -->
+  <section class="section dark-industrial-area">
+    <div class="container grid-3">
+
+      {% for p in products %}
+      <div class="product-split-card">
+        <img src="{{ p.get_image_url }}" alt="{{ p.title }}" class="product-split-img" />
+        <div class="product-split-body" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="section-tag" style="margin-bottom: 4px;">{{ p.category }}</div>
+            <h4>{{ p.title }}</h4>
+            <p style="margin-bottom: 16px;">{{ p.short_description }}</p>
+          </div>
+          <a href="product-details.html?item={{ p.slug }}" class="btn-primary" style="text-align: center;">View Detailed Specs →</a>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </section>
+
+  <!-- Standard Footer -->
+  <footer>
+    <div class="container">
+      <div>© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
+      <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
+    </div>
+  </footer>
+
+</body>
+</html>

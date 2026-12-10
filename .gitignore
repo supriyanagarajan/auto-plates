@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local database and uploaded files
+db.sqlite3
+media/*
+!media/.gitkeep
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
