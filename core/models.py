@@ -15,9 +15,15 @@ class Service(models.Model):
         return self.title
 
     def get_image_url(self):
-        if self.image and self.image.name in ['hard-chrome.png', 'buffing.png']:
-            return f'/static/{self.image.name}'
-        return self.image.url if self.image else ''
+        if not self.image:
+            return ''
+        name = str(self.image.name)
+        if name in ['hard-chrome.png', 'buffing.png']:
+            # Keep the service cards on the checked project images and bypass
+            # stale browser copies after the static files are replaced.
+            return f'/static/{name}?v=2'
+        return self.image.url
+
 
 
 class Product(models.Model):
@@ -69,6 +75,8 @@ class Scheme(models.Model):
 class Enquiry(models.Model):
     name = models.CharField(max_length=150)
     phone = models.CharField(max_length=30)
+    company_address = models.TextField(blank=True)
+    district = models.CharField(max_length=100, blank=True)
     enquiry_type = models.CharField(max_length=50)
     selected_item = models.CharField(max_length=150)
     specifications = models.TextField()

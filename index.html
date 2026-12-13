@@ -1,32 +1,30 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Auto Plates – House of Plating | Coimbatore</title>
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="static/logo.png" />
+  <link rel="stylesheet" href="static/style.css" />
 </head>
 <body>
 
-    <!-- Top Info Bar (Office Address & Landline - Shown on All Pages) -->
+  <!-- Top Info Bar (Office Address & Landline) -->
   <div class="top-bar">
     <div class="container">
       <div><strong>Office:</strong> SF No. 137/2, Site No. 5, Om Sakthi Nagar, Chinnavedampatti, Coimbatore – 641049 | GSTIN: <span class="gst">33AEXPJ6702K1Z4</span></div>
       <div>
-        <a href="tel:04224722804">☎️ 0422-4722804</a> &nbsp;|&nbsp;
-        <a href="mailto:autoplatescbe@gmail.com">✉️ autoplatescbe@gmail.com</a>
+        <a href="tel:04224722804">☎ 0422-4722804</a> &nbsp;|&nbsp;
+        <a href="mailto:autoplatescbe@gmail.com">✉ autoplatescbe@gmail.com</a>
       </div>
     </div>
   </div>
 
-
-    <!-- Navigation with Bigger Logo & Slogan -->
+  <!-- Navigation with Logo & Slogan -->
   <header>
-    
     <div class="container nav-wrap" style="height: 105px;">
       <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
-        <img src="logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <img src="static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
         <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
           Precision Plating. Built to Endure.
         </span>
@@ -43,11 +41,10 @@
     </div>
   </header>
 
-
-    <!-- Unified Hero Banner + 4 Stat Cards on hero-bg.png -->
+  <!-- Unified Hero Banner + 4 Stat Cards on hero-bg.png -->
   <section class="hero" style="
     padding: 64px 0 48px;
-    background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('hero-bg.png');
+    background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('static/hero-bg.png');
     background-size: cover;
     background-position: center;
   ">
@@ -66,7 +63,7 @@
         </div>
       </div>
 
-      <!-- Bottom Part (Same Container & Background): 4 Bouncing Stat Boxes -->
+      <!-- Bottom Part: 4 Bouncing Stat Boxes -->
       <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;">
         
         <div class="stat-box" style="background: rgba(255, 255, 255, 0.96); border-radius: 10px; padding: 24px 18px; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);">
@@ -94,10 +91,16 @@
     </div>
   </section>
 
-  <!-- Dark Industrial Background Wrapper (Uses dark-bg.jpg) -->
-  <div class="dark-industrial-area">
+      <!-- Dark Industrial Background Wrapper -->
+  <div class="dark-industrial-area" style="
+    background: linear-gradient(rgba(10, 22, 55, 0.78), rgba(15, 23, 42, 0.85)), url('/static/dark-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  ">
 
-    <!-- Our Services Section (Uses hard-chrome.jpg & buffing.jpg) -->
+
+    <!-- Our Services Section (Dynamic from Admin) -->
     <section class="section" style="padding-bottom: 24px;">
       <div class="container">
         <div class="section-header" style="text-align: left; max-width: 100%; margin-bottom: 28px;">
@@ -108,32 +111,33 @@
           </p>
         </div>
 
-            <div class="hover-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
           
-          <!-- Service 1: Hard Chromium -->
-          <a href="services.html" class="product-split-card">
-            <img src="hard-chrome.png" alt="Hard Chromium" class="product-split-img" style="height: 210px;" />
-            <div class="product-split-body">
-              <h4>Hard Chromium</h4>
-              <p>High-hardness, wear-resistant industrial hard chromium plating for shafts, sleeves, hydraulic pistons, and precision dies.</p>
+          <div style="background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); display: flex; flex-direction: column;">
+            <img src="hard-chrome.png?v=2" alt="Hard Chromium Plating" style="width: 100%; height: 230px; object-fit: cover; display: block;" />
+            <div style="padding: 22px 24px 24px; color: #0f172a;">
+              <div class="section-tag">Industrial Electroplating</div>
+              <h3 style="color: #0f172a; font-size: 20px; margin: 4px 0 8px;">Hard Chromium Plating</h3>
+              <p style="color: #475569; font-size: 14px; line-height: 1.6; margin-bottom: 16px;">High-hardness, wear-resistant hard chromium coating up to 500 microns thickness for shafts, rollers, and pistons.</p>
+              <a href="services.html" class="btn-primary">Learn More →</a>
             </div>
-          </a>
-
-          <!-- Service 2: Buffing -->
-          <a href="services.html" class="product-split-card">
-            <img src="buffing.png" alt="Buffing" class="product-split-img" style="height: 210px;" />
-            <div class="product-split-body">
-              <h4>Buffing</h4>
-              <p>Pre-plate and post-plate mechanical buffing and mirror polishing for ultra-smooth, low-friction industrial surfaces.</p>
+          </div>
+          
+          <div style="background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); display: flex; flex-direction: column;">
+            <img src="buffing.png?v=2" alt="Industrial Buffing" style="width: 100%; height: 230px; object-fit: cover; display: block;" />
+            <div style="padding: 22px 24px 24px; color: #0f172a;">
+              <div class="section-tag">Optical Mirror Finishing</div>
+              <h3 style="color: #0f172a; font-size: 20px; margin: 4px 0 8px;">Industrial Buffing</h3>
+              <p style="color: #475569; font-size: 14px; line-height: 1.6; margin-bottom: 16px;">Precision mechanical and cylindrical mirror buffing for ultra-low surface roughness and extended seal life.</p>
+              <a href="services.html" class="btn-primary">Learn More →</a>
             </div>
-          </a>
-
+          </div>
+          
         </div>
-
       </div>
     </section>
 
-    <!-- Products Section (Crisp White Cards on Dark Industrial Background) -->
+    <!-- Products Section (Dynamic from Admin) -->
     <section class="section">
       <div class="container">
         <div class="section-header" style="text-align: left; max-width: 100%; margin-bottom: 28px;">
@@ -144,93 +148,80 @@
           </p>
         </div>
 
-                  <div class="hover-grid">
+        <div class="grid-3">
           
-          <!-- 1. Textile Components -->
-          <a href="product-details.html?item=textile" class="product-split-card">
-            <img src="textile.png" alt="Textile Components" class="product-split-img" />
+          <a href="product-details.html?item=textile" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/textile.png" alt="Textile Components" class="product-split-img" />
             <div class="product-split-body">
               <h4>Textile Components</h4>
-              <p>Rollers, guides, and wear-resistant spinning &amp; weaving parts.</p>
+              <p>Precision hard chromium plated and mirror-buffed textile components.</p>
             </div>
           </a>
-
-          <!-- 2. Compressor Shaft -->
-          <a href="product-details.html?item=compressor" class="product-split-card">
-            <img src="compressor.png" alt="Compressor Shaft" class="product-split-img" />
+          
+          <a href="product-details.html?item=compressor" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/compressor.png" alt="Compressor Shaft" class="product-split-img" />
             <div class="product-split-body">
               <h4>Compressor Shaft</h4>
-              <p>Precision hard-chromed rotary and reciprocating compressor shafts.</p>
+              <p>Precision hard chromium plated and mirror-buffed compressor shaft.</p>
             </div>
           </a>
-
-          <!-- 3. Submersible Pump Sleeve -->
-          <a href="product-details.html?item=pump-sleeve" class="product-split-card">
-            <img src="pump-sleeve.png" alt="Submersible Pump Sleeve" class="product-split-img" />
+          
+          <a href="product-details.html?item=pump-sleeve" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/pump-sleeve.png" alt="Submersible Pump Sleeve" class="product-split-img" />
             <div class="product-split-body">
               <h4>Submersible Pump Sleeve</h4>
-              <p>Corrosion-shielded sleeves built for continuous underwater duty.</p>
+              <p>Precision hard chromium plated and mirror-buffed submersible pump sleeve.</p>
             </div>
           </a>
-
-          <!-- 4. Rig Hydraulic Pistons -->
-          <a href="product-details.html?item=rig-piston" class="product-split-card">
-            <img src="piston.png" alt="Rig Hydraulic Pistons" class="product-split-img" />
+          
+          <a href="product-details.html?item=rig-piston" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/piston.png" alt="Rig Hydraulic Pistons" class="product-split-img" />
             <div class="product-split-body">
               <h4>Rig Hydraulic Pistons</h4>
-              <p>Heavy-duty borewell and drilling rig hydraulic piston rods.</p>
+              <p>Precision hard chromium plated and mirror-buffed rig hydraulic pistons.</p>
             </div>
           </a>
-
-          <!-- 5. Automobile Components -->
-          <a href="product-details.html?item=automobile" class="product-split-card">
-            <img src="automobile.png" alt="Automobile Components" class="product-split-img" />
+          
+          <a href="product-details.html?item=automobile" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/automobile.png" alt="Automobile Components" class="product-split-img" />
             <div class="product-split-body">
               <h4>Automobile Components</h4>
-              <p>High-durability automotive shafts, pins, and precision parts.</p>
+              <p>Precision hard chromium plated and mirror-buffed automobile components.</p>
             </div>
           </a>
-
-          <!-- 6. Printing Machinery -->
-          <a href="product-details.html?item=printing" class="product-split-card">
-            <img src="printing.png" alt="Printing Machinery" class="product-split-img" />
+          
+          <a href="product-details.html?item=printing" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/printing.png" alt="Printing Machinery" class="product-split-img" />
             <div class="product-split-body">
               <h4>Printing Machinery</h4>
-              <p>Mirror-buffed chrome cylinders and rollers for printing presses.</p>
+              <p>Precision hard chromium plated and mirror-buffed printing machinery.</p>
             </div>
           </a>
-
-          <!-- 7. Jewellery Machine Dies and Spares -->
-          <a href="product-details.html?item=jewellery-dies" class="product-split-card">
-            <img src="jewellery.png" alt="Jewellery Machine Dies and Spares" class="product-split-img" />
+          
+          <a href="product-details.html?item=jewellery-dies" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/jewellery.png" alt="Jewellery Machine Dies &amp; Spares" class="product-split-img" />
             <div class="product-split-body">
               <h4>Jewellery Machine Dies &amp; Spares</h4>
-              <p>Ultra-smooth hard chrome dies and spares for jewellery forming.</p>
+              <p>Precision hard chromium plated and mirror-buffed jewellery machine dies &amp; spares.</p>
             </div>
           </a>
-                <!-- 8. Car-Wash Plunger (Clickable to Product Details) -->
-      <a href="product-details.html?item=car-wash-plunger" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
-        <img src="car-wash-plunger.png" alt="Car-Wash Plunger" class="product-split-img" />
-        <div class="product-split-body" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h4>Car-Wash Plunger</h4>
-            <p style="margin-bottom: 16px;">Mirror-buffed hard chromium plated pump plungers engineered to resist.</p>
-          </div>
+          
+          <a href="product-details.html?item=car-wash-plunger" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="static/car-wash-plunger.png" alt="Car-Wash Plunger" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Car-Wash Plunger</h4>
+              <p>Precision hard chromium plated and mirror-buffed car-wash plunger.</p>
+            </div>
+          </a>
+          
         </div>
-      </a>
-
-      </div>
-
-
-        </div>
-
-
       </div>
     </section>
 
-  
+  </div>
 
-       <!-- Single Unified Bottom Section (Plating Quote + Govt. Schemes Info Together) -->
+
+  <!-- Single Unified Bottom Section (Plating Quote + Govt. Schemes Info Together) -->
   <section style="background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%); padding: 52px 0; color: #ffffff;">
     <div class="container">
       
@@ -246,7 +237,7 @@
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <a href="tel:+919842243118" style="background: #ffffff; color: #0f172a; padding: 11px 18px; border-radius: 6px; font-weight: 800; font-size: 14px; text-decoration: none;">
-            📞 +91 98422 43118
+            ☎ +91 98422 43118
           </a>
           <a href="contact.html" class="btn-primary" style="padding: 11px 20px; font-size: 14px;">
             Request Quote
@@ -254,7 +245,7 @@
         </div>
       </div>
 
-            <!-- Bottom Row (Same Section, Subtle Divider): Govt. Schemes Link -->
+      <!-- Bottom Row: Govt. Schemes Link -->
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 22px;">
         <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 0;">
           <span style="color: #fbbf24; font-weight: 800; text-transform: uppercase; font-size: 11px; letter-spacing: 0.6px; margin-right: 8px;">MSME Resource:</span>
@@ -268,15 +259,11 @@
     </div>
   </section>
 
-  <!-- Full-Width Footer Directly Touching the Blue Section (Zero White Gap) -->
-  <footer style="width: 100%; background: #090e1a; padding: 44px 0 20px; margin: 0; border-top: 1px solid #1e293b;">
-    <div class="container" style="display: block;">
-
-       <!-- Professional 4-Column Footer (Includes Office & Factory Addresses) -->
-  <footer style="background: #020617; color: #cbd5e1; padding: 52px 0 24px; font-size: 13px; border-top: 1px solid #1e293b;">
+  <!-- Professional 4-Column Footer -->
+  <footer style="width: 100%; background: #020617; color: #cbd5e1; padding: 52px 0 24px; margin: 0; font-size: 13px; border-top: 1px solid #1e293b;">
     <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 36px;">
       
-      <!-- Column 1: Office Address -->
+            <!-- Column 1: Office Address -->
       <div>
         <h4 style="color: #fbbf24; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px;">
           Office Address
@@ -303,17 +290,17 @@
       <!-- Column 3: Contact & GST -->
       <div>
         <h4 style="color: #fbbf24; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px;">
-          Contact 
+          Contact
         </h4>
         <p style="line-height: 1.9; color: #cbd5e1; font-size: 13px;">
-          📞 <a href="tel:+919443890118" style="color: #ffffff; font-weight: 700;">+91 94438 90118</a> (Office)<br />
-          ☎️ <a href="tel:04224722804" style="color: #ffffff; font-weight: 700;">0422-4722804</a> (Office)<br />
-          ✉️ <a href="mailto:autoplatescbe@gmail.com" style="color: #ffffff;">autoplatescbe@gmail.com</a><br />
+          ☎ <a href="tel:+919443890118" style="color: #ffffff; font-weight: 700;">+91 94438 90118</a> (Office)<br />
+          ☎ <a href="tel:04224722804" style="color: #ffffff; font-weight: 700;">0422-4722804</a> (Office)<br />
+          ✉ <a href="mailto:autoplatescbe@gmail.com" style="color: #ffffff;">autoplatescbe@gmail.com</a><br />
           <strong>GSTIN:</strong> <span style="color: #fbbf24; font-family: monospace; font-weight: 700;">33AEXPJ6702K1Z4</span>
         </p>
-                <!-- Social Media & Google Links Row (Paste right below GSTIN </p> in index.html) -->
+
+        <!-- Social Media Links Row -->
         <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-         
           <!-- LinkedIn -->
           <a href="YOUR_LINKEDIN_LINK" target="_blank" rel="noreferrer" title="LinkedIn Page"
              style="width: 34px; height: 34px; border-radius: 6px; background: #1e293b; color: #38bdf8; display: flex; align-items: center; justify-content: center; border: 1px solid #334155;">
@@ -321,7 +308,7 @@
           </a>
 
           <!-- Instagram -->
-          <a href="https://www.instagram.com/autoplates" target="_blank" rel="noreferrer" title="Instagram"
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" title="Instagram"
              style="width: 34px; height: 34px; border-radius: 6px; background: #1e293b; color: #f472b6; display: flex; align-items: center; justify-content: center; border: 1px solid #334155;">
             <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
           </a>
@@ -332,7 +319,6 @@
             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
           </a>
         </div>
-
       </div>
 
       <!-- Column 4: Quick Links -->
@@ -345,7 +331,7 @@
           <li><a href="about.html" style="color: #94a3b8;">About Us</a></li>
           <li><a href="services.html" style="color: #94a3b8;">Services</a></li>
           <li><a href="products.html" style="color: #94a3b8;">Products</a></li>
-           <li><a href="schemes.html" style="color: #94a3b8;">MSME Schemes</a></li>
+          <li><a href="schemes.html" style="color: #94a3b8;">MSME Schemes</a></li>
           <li><a href="contact.html" style="color: #94a3b8;">Contact</a></li>
         </ul>
       </div>
@@ -354,7 +340,10 @@
 
     <!-- Bottom Copyright Strip -->
     <div class="container" style="border-top: 1px solid #1e293b; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748b;">
-      <div>© 2026 Auto Plates – House of Plating. All rights reserved.</div>
-      <div>25+ Years of Excellence in Hard Chromium Plating &amp; Buffing</div>
+      <div>© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
+      <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
     </div>
   </footer>
+
+</body>
+</html>

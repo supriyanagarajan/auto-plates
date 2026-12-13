@@ -19,6 +19,6 @@ class SchemeAdmin(admin.ModelAdmin):
 
 @admin.register(Enquiry)
 class EnquiryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'phone', 'enquiry_type', 'selected_item', 'created_at', 'is_resolved')
+    list_display = ('name', 'phone', 'district', 'enquiry_type', 'selected_item', 'created_at', 'is_resolved')
     list_filter = ('enquiry_type', 'is_resolved', 'created_at')
     list_editable = ('is_resolved',)

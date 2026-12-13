@@ -44,17 +44,31 @@
   <section class="section dark-industrial-area">
     <div class="container grid-2" style="align-items: stretch;">
       
-      <!-- Left Column: Send an Enquiry Form -->
-      <form onsubmit="sendEnquiry(event)" class="card" style="display: flex; flex-direction: column; justify-content: space-between; color: #0f172a;">
+            <!-- Left Column: Send an Enquiry Form (Connected to Django Backend & Email) -->
+      <form method="POST" action="contact.html" class="card" style="display: flex; flex-direction: column; justify-content: space-between; color: #0f172a;">
+        {% csrf_token %}
 
         <div>
           <h3 style="margin-bottom: 16px; color: #0f172a;">Send an Enquiry</h3>
+
+          {% if success %}
+          <div style="background: #dcfce7; border: 1px solid #22c55e; border-left: 5px solid #16a34a; color: #14532d; padding: 14px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.55;">
+            <strong style="font-size: 15px; display: block; margin-bottom: 2px;">✅ Enquiry Submitted Successfully!</strong>
+            Thank you for contacting Auto Plates. Your requirement has been saved and sent to our Coimbatore team. We will call you shortly!
+          </div>
+          {% endif %}
           
           <label>Your Name / Company *</label>
           <input type="text" name="Name" placeholder="Enter your name or company" required />
 
           <label>Phone Number *</label>
           <input type="tel" name="Phone" placeholder="Enter your mobile number" required />
+
+          <label>Company Address</label>
+          <textarea name="Company_Address" rows="2" placeholder="Enter your company address"></textarea>
+
+          <label>District</label>
+          <input type="text" name="District" placeholder="Enter your district" />
 
           <!-- 1st Dropdown -->
           <label>Enquiry Type *</label>
@@ -76,6 +90,7 @@
 
         <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Submit Enquiry</button>
       </form>
+
 
       <!-- Right Column: Direct Contact + Both Location Cards -->
       <div style="display: flex; flex-direction: column; gap: 18px; justify-content: space-between;">
@@ -113,9 +128,20 @@
           <p style="font-size: 13px; color: #475569; margin-bottom: 14px;">
             SF No. 7/4, Jaganathan Industrial Estate (Chaitanya School Road Last), Chinnavedampatti, Coimbatore – 641049.
           </p>
-          <a href="https://google.com" target="_blank" class="btn-dark" style="font-size: 13px; padding: 8px 14px; display: inline-block;">
-  Open Factory in Google Maps ↗
-</a>
+          <div style="margin: 14px 0; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1;">
+            <iframe
+              title="Auto Plates factory location in Chinnavedampatti, Coimbatore"
+              src="https://maps.google.com/maps?q=SF%20No.%207%2F4%2C%20Jaganathan%20Industrial%20Estate%2C%20Chinnavedampatti%2C%20Coimbatore%20641049&output=embed"
+              width="100%"
+              height="260"
+              style="border: 0; display: block;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=SF%20No.%207%2F4%2C%20Jaganathan%20Industrial%20Estate%2C%20Chinnavedampatti%2C%20Coimbatore%20641049" target="_blank" rel="noopener noreferrer" class="btn-dark" style="font-size: 13px; padding: 8px 14px; display: inline-block;">
+            Open Factory in Google Maps ↗
+          </a>
 
         </div>
 
@@ -164,23 +190,33 @@
     </div>
   </footer>
 
-  <!-- Dependent Dropdown Script -->
+  <!-- Dependent Dropdown Script (Connected to Django Admin) -->
   <script>
     const optionsData = {
       Service: [
-        "Hard Chromium",
-        "Buffing"
+        {% for s in services %}
+          "{{ s.title|escapejs }}"{% if not forloop.last %},{% endif %}
+        {% empty %}
+          "Hard Chromium Plating",
+          "Industrial Buffing"
+        {% endfor %}
       ],
       Product: [
-        "Textile Components",
-        "Compressor Shaft",
-        "Submersible Pump Sleeve",
-        "Rig Hydraulic Pistons",
-        "Automobile Components",
-        "Printing Machinery",
-        "Jewellery Machine Dies & Spares"
+        {% for p in products %}
+          "{{ p.title|escapejs }}"{% if not forloop.last %},{% endif %}
+        {% empty %}
+          "Textile Components",
+          "Compressor Shaft",
+          "Submersible Pump Sleeve",
+          "Rig Hydraulic Pistons",
+          "Automobile Components",
+          "Printing Machinery",
+          "Jewellery Machine Dies & Spares",
+          "Car-Wash Plunger"
+        {% endfor %}
       ]
     };
+
 
     function updateOptions() {
       const typeSelect = document.getElementById("enquiry-type");
