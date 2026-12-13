@@ -36,17 +36,49 @@
 
   <main class="section dark-industrial-area">
     <div class="container grid-2">
-      <section class="card">
-        <div class="section-tag">Direct Communication</div>
-        <h2 style="font-size: 21px; color: #0f172a; margin: 4px 0 12px;">Get in Touch</h2>
-        <p><strong>Proprietor:</strong> Mr. N. Jayakumar</p>
-        <p><strong>Factory mobile / WhatsApp:</strong><br /><a href="tel:+919443890118">+91 94438 90118</a></p>
-        <p><strong>Office landline:</strong><br /><a href="tel:04224722804">0422-4722804</a></p>
-        <p><strong>Email:</strong><br /><a href="mailto:autoplatescbe@gmail.com">autoplatescbe@gmail.com</a></p>
-        <a class="btn-primary" href="mailto:autoplatescbe@gmail.com?subject=Auto%20Plates%20Enquiry">Send an Email Enquiry</a>
-      </section>
+      <form method="POST" action="contact.html" class="card" style="display: flex; flex-direction: column; justify-content: space-between; color: #0f172a;">
+        <div>
+          <h2 style="font-size: 21px; color: #0f172a; margin: 4px 0 16px;">Send an Enquiry</h2>
+          <label for="enquiry-name">Your Name / Company Name *</label>
+          <input id="enquiry-name" type="text" name="Name" placeholder="Enter your name or company" required />
+
+          <label for="enquiry-phone">Phone Number *</label>
+          <input id="enquiry-phone" type="tel" name="Phone" placeholder="Enter your mobile number" required />
+
+          <label for="company-address">Company Address</label>
+          <textarea id="company-address" name="Company_Address" rows="2" placeholder="Enter your company address"></textarea>
+
+          <label for="company-district">District</label>
+          <input id="company-district" type="text" name="District" placeholder="Enter your district" />
+
+          <label for="enquiry-type">Enquiry Type *</label>
+          <select id="enquiry-type" name="Enquiry_Type" required>
+            <option value="">-- Select Service or Product --</option>
+            <option value="Service">Service</option>
+            <option value="Product">Product</option>
+          </select>
+
+          <label for="selected-item">Select Service / Product *</label>
+          <select id="selected-item" name="Selected_Item" required>
+            <option value="">-- First choose Service or Product above --</option>
+          </select>
+
+          <label for="enquiry-message">Specifications (Material, Dimensions, Quantity) *</label>
+          <textarea id="enquiry-message" name="Message" rows="4" placeholder="Describe part size, plating thickness, or batch quantity..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">Submit Enquiry</button>
+      </form>
 
       <div style="display: flex; flex-direction: column; gap: 18px;">
+        <section class="card">
+          <div class="section-tag">Direct Communication</div>
+          <h2 style="font-size: 21px; color: #0f172a; margin: 4px 0 12px;">Get in Touch</h2>
+          <p><strong>Proprietor:</strong> Mr. N. Jayakumar</p>
+          <p><strong>Factory mobile / WhatsApp:</strong><br /><a href="tel:+919443890118">+91 94438 90118</a></p>
+          <p><strong>Office landline:</strong><br /><a href="tel:04224722804">0422-4722804</a></p>
+          <p><strong>Email:</strong><br /><a href="mailto:autoplatescbe@gmail.com">autoplatescbe@gmail.com</a></p>
+        </section>
+
         <section class="card">
           <div class="section-tag">Registered Office</div>
           <h2 style="font-size: 18px; color: #0f172a; margin: 4px 0 8px;">Om Sakthi Nagar, Chinnavedampatti</h2>
@@ -80,5 +112,39 @@
       <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
     </div>
   </footer>
+  <script>
+    const enquiryType = document.getElementById("enquiry-type");
+    const selectedItem = document.getElementById("selected-item");
+    const enquiryOptions = {
+      Service: ["Hard Chromium Plating", "Industrial Buffing"],
+      Product: [
+        "Textile Components",
+        "Compressor Shaft",
+        "Submersible Pump Sleeve",
+        "Rig Hydraulic Pistons",
+        "Automobile Components",
+        "Printing Machinery",
+        "Jewellery Machine Dies & Spares",
+        "Car-Wash Plunger"
+      ]
+    };
+
+    enquiryType.addEventListener("change", () => {
+      selectedItem.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = enquiryType.value
+        ? "-- Select " + enquiryType.value + " --"
+        : "-- First choose Service or Product above --";
+      selectedItem.appendChild(placeholder);
+
+      (enquiryOptions[enquiryType.value] || []).forEach((item) => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        selectedItem.appendChild(option);
+      });
+    });
+  </script>
 </body>
 </html>
