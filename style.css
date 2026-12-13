@@ -597,6 +597,24 @@ video {
     gap: 18px;
   }
 
+  .contact-layout {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .contact-grid,
+  .contact-grid > * {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contact-grid input,
+  .contact-grid select,
+  .contact-grid textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   #home-services-grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
