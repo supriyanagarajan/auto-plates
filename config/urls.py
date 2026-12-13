@@ -15,6 +15,7 @@ urlpatterns = [
     path('schemes.html', views.schemes, name='schemes'),
     path('scheme-details.html', views.scheme_details, name='scheme_details'),
     path('contact.html', views.contact, name='contact'),
+    path('contact/', views.contact, name='contact_page'),
 ]
 
 if settings.DEBUG:
