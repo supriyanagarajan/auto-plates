@@ -11,9 +11,9 @@ Service.objects.get_or_create(
     title='Hard Chromium Plating',
     defaults={
         'subtitle': 'Industrial Electroplating',
-        'description': 'High-hardness, wear-resistant hard chromium coating up to 500 microns thickness for shafts, rollers, and pistons.',
+        'description': 'We apply a wear-resistant hard chromium coating up to 500 microns thick to shafts, rollers, and pistons.',
         'image': 'hard-chrome.png',
-        'highlights': 'Max Diameter: 600 mm\nMax Length: 16 Feet\nMax Thickness: 500 Microns\nMax Weight: 5 Tons',
+        'highlights': 'Maximum diameter: 600 mm\nMaximum length: 16 feet\nMaximum coating thickness: 500 microns\nMaximum workpiece weight: 5 tons',
         'order': 1
     }
 )
@@ -24,7 +24,7 @@ Service.objects.get_or_create(
         'subtitle': 'Optical Mirror Finishing',
         'description': 'Precision mechanical and cylindrical mirror buffing for ultra-low surface roughness and extended seal life.',
         'image': 'buffing.png',
-        'highlights': 'Mirror-grade Ra finish\nPre-plate and post-plate buffing\nCylindrical & flat surface capability',
+        'highlights': 'Mirror-grade surface finish\nPre- and post-plating buffing\nCylindrical and flat-surface capability',
         'order': 2
     }
 )
@@ -42,15 +42,26 @@ products_list = [
 ]
 
 for idx, (slug, cat, title, img) in enumerate(products_list, 1):
+    component_names = {
+        'textile': 'textile components',
+        'compressor': 'compressor shafts',
+        'pump-sleeve': 'submersible pump sleeves',
+        'rig-piston': 'rig hydraulic pistons',
+        'automobile': 'automobile components',
+        'printing': 'printing machinery components',
+        'jewellery-dies': 'jewellery machine dies and spares',
+        'car-wash-plunger': 'car-wash pump plungers',
+    }
+    components = component_names[slug]
     Product.objects.get_or_create(
         slug=slug,
         defaults={
             'category': cat,
             'title': title,
-            'short_description': f'Precision hard chromium plated and mirror-buffed {title.lower()}.',
-            'full_description': f'Industrial-grade hard chromium plating and super-finish buffing for {title.lower()} engineered for maximum wear and corrosion resistance.',
+            'short_description': f'Precision hard-chromium plating and mirror buffing for {components}.',
+            'full_description': f'We apply hard-chromium plating and precision buffing to {components} to improve wear and corrosion resistance.',
             'image': img,
-            'specs': 'High-Hardness Hard Chromium Plating\nOptical Mirror Buffing\nStrict Dimensional Tolerance Control',
+            'specs': 'Hard-chromium plating\nMirror-finish buffing\nDimensional tolerance control',
             'show_on_home': True,
             'order': idx
         }
@@ -58,9 +69,9 @@ for idx, (slug, cat, title, img) in enumerate(products_list, 1):
 
 # 3. Add 3 Schemes
 schemes_list = [
-    ('needs', 'NEEDS • Mfg & Service', 'New Entrepreneur Cum Enterprise Development Scheme', '₹10 Lakhs – ₹5 Crore', '25% (Max ₹75 Lakhs)', 'Gen: 10% | Spl: 5%', 'Gen: 21–45 | Spl: 21–55', '+2 / ITI / Diploma / Degree'),
-    ('pmegp', 'PMEGP • Mfg & Service', "Prime Minister's Employment Generation Programme", 'Mfg: ₹50L | Service: ₹20L', 'Urban: 15–25% | Rural: 25–35%', 'Gen: 10% | Spl: 5%', 'No Upper Age Limit', '8th Std Pass (Mfg > ₹10L)'),
-    ('aabcs', 'AABCS • Mfg & Expansion', 'Annal Ambedkar Business Champions Scheme', 'No Upper Limit', '35% (Up to ₹1.5 Cr)', 'Not Required', 'New: 18–55 | Exp: None', 'Not Required'),
+    ('needs', 'NEEDS | Manufacturing & Service', 'New Entrepreneur-cum-Enterprise Development Scheme', '\u20b910 lakh - \u20b95 crore', '25% (maximum \u20b975 lakh)', 'General: 10% | Special: 5%', 'General: 21-45 | Special: 21-55', '+2 / ITI / Diploma / Degree'),
+    ('pmegp', 'PMEGP | Manufacturing & Service', "Prime Minister's Employment Generation Programme", 'Manufacturing: \u20b950 lakh | Service: \u20b920 lakh', 'Urban: 15-25% | Rural: 25-35%', 'General: 10% | Special: 5%', 'No upper age limit', '8th standard pass (manufacturing project above \u20b910 lakh)'),
+    ('aabcs', 'AABCS | Manufacturing & Expansion', 'Annal Ambedkar Business Champions Scheme', 'No upper limit', '35% (up to \u20b91.5 crore)', 'Not required', 'New units: 18-55 | Expansion: no upper age limit', 'Not required'),
 ]
 
 for slug, badge, title, cost, sub, own, age, qual in schemes_list:
@@ -69,16 +80,16 @@ for slug, badge, title, cost, sub, own, age, qual in schemes_list:
         defaults={
             'badge': badge,
             'title': title,
-            'eligible_sector': 'Mfg. & Service',
+            'eligible_sector': 'Manufacturing & Service',
             'project_cost': cost,
             'subsidy': sub,
             'own_contribution': own,
             'age_limit': age,
             'qualification': qual,
-            'short_summary': f'Government capital subsidy scheme supporting {title}.',
-            'full_overview': f'Detailed subsidy support under {title} administered through DIC Coimbatore.',
+            'short_summary': f'Explore eligibility and application details for the {title}.',
+            'full_overview': f'This page summarizes subsidy information for the {title} and its administration through the District Industries Centre (DIC), Coimbatore.',
             'highlights': 'Capital subsidy support\nBank term loan linkage',
-            'documents': 'Passport-size photo\nAadhaar & PAN Card\nMachinery GST Quotation\nDetailed Project Report'
+            'documents': 'Passport-size photograph\nAadhaar and PAN cards\nGST quotation for machinery\nDetailed project report'
         }
     )
 

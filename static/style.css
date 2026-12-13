@@ -486,3 +486,215 @@ header a.btn-primary:hover {
   animation: buttonDance 0.5s ease forwards !important;
   box-shadow: 0 12px 26px rgba(234, 179, 8, 0.35) !important;
 }
+
+/* Responsive layouts for laptops, tablets, and phones */
+img,
+iframe,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 1050px) {
+  .nav-wrap {
+    height: auto !important;
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .nav-wrap > .logo {
+    order: 1;
+    min-width: 0;
+  }
+
+  .nav-wrap > .btn-primary {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .nav-wrap > .main-nav {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .top-bar .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .nav-wrap {
+    gap: 8px 10px;
+  }
+
+  header .logo img {
+    width: min(210px, 54vw) !important;
+    height: auto !important;
+  }
+
+  .nav-wrap > .logo span {
+    font-size: 10px !important;
+  }
+
+  .nav-wrap > .btn-primary {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .nav-wrap > .main-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 13px;
+  }
+
+  nav.main-nav a {
+    padding: 7px 6px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding-top: 46px !important;
+    padding-bottom: 46px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 7.5vw, 36px) !important;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .section {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  #home-services-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .stat-box {
+    padding: 18px 10px !important;
+  }
+
+  .stat-box div:first-child {
+    font-size: clamp(20px, 6vw, 28px) !important;
+  }
+
+  .product-split-card .product-split-img {
+    height: 220px !important;
+  }
+
+  .service-feature-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-feature-img {
+    height: 230px;
+  }
+
+  .about-banner {
+    min-height: 260px !important;
+  }
+
+  .company-fact-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .company-fact-grid > div {
+    min-width: 0;
+  }
+
+  .about-contact-cta > div {
+    flex-wrap: wrap;
+    align-items: flex-start !important;
+  }
+
+  .scheme-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .scheme-grid-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .scheme-grid-specs > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .scheme-card {
+    padding: 18px !important;
+  }
+
+  .dark-industrial-area {
+    background-attachment: scroll !important;
+  }
+
+  .product-detail-image-card {
+    height: auto !important;
+  }
+
+  .product-detail-image {
+    height: min(68vh, 360px) !important;
+    object-fit: contain !important;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  header .logo img {
+    width: min(175px, 48vw) !important;
+  }
+
+  .nav-wrap > .btn-primary {
+    padding: 8px 10px;
+  }
+
+  .scheme-grid-specs {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

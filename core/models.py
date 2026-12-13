@@ -54,7 +54,7 @@ class Product(models.Model):
 
 class Scheme(models.Model):
     slug = models.SlugField(unique=True, help_text="e.g. needs, pmegp, aabcs")
-    badge = models.CharField(max_length=100, help_text="e.g. NEEDS • Mfg & Service")
+    badge = models.CharField(max_length=100, help_text="e.g. NEEDS • Manufacturing & Service")
     title = models.CharField(max_length=200)
     eligible_sector = models.CharField(max_length=100)
     project_cost = models.CharField(max_length=100)
