@@ -1,19 +1,29 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product Specifications | Auto Plates – House of Plating</title>
-  <link rel="icon" type="image/png" href="/static/logo.png" />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" type="image/png" href="../static/logo.png" />
+  <link rel="stylesheet" href="../static/style.css" />
 </head>
 <body>
 
- <!-- Navigation with Taller Header so Slogan Stays Cleanly Inside -->
-    <header>
+
+      <div class="top-bar">
+  <div class="container home-topbar">
+    <div class="home-topbar-contact">
+  <a href="mailto:autoplatescbe@gmail.com"><strong>Email:</strong> autoplatescbe@gmail.com</a>
+  <a href="tel:+919443890118"><strong>Factory:</strong> +91 94438 90118</a>
+  <a href="tel:+919842243118"><strong>WhatsApp:</strong> +91 98422 43118</a>
+</div>
+    <div class="home-topbar-gst"><strong>GSTIN:</strong> <span class="gst">33AEXPJ6702K1Z4</span></div>
+  </div>
+</div>
+<header>
     <div class="container nav-wrap" style="height: 105px;">
       <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
-        <img src="/static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <img src="../static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
         <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
           Precision Plating. Built to Endure.
         </span>
@@ -31,7 +41,7 @@
   </header>
 
   <!-- Breadcrumb Banner with dark-bg.png -->
-  <section class="hero" style="padding: 48px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('/static/dark-bg.png'); background-size: cover; background-position: center;">
+  <section class="hero" style="padding: 48px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('../static/dark-bg.png'); background-size: cover; background-position: center;">
     <div class="container">
       <a href="products.html" style="color: #fbbf24; font-size: 13px; font-weight: 700;">← Back to All Products</a>
       <h1 id="detail-title" style="margin-top: 8px; margin-bottom: 0; font-size: 32px;">Product Details</h1>
@@ -44,7 +54,7 @@
       
       <!-- Left Card: Fixed Uniform Image Size Across All 8 Products -->
       <div class="product-detail-image-card card" style="padding: 12px; background: #ffffff; height: 444px; overflow: hidden;">
-        <img id="detail-image" src="/static/textile.png" alt="Product Image" class="product-detail-image" style="width: 100%; height: 420px; object-fit: cover; object-position: center; border-radius: 6px; background: #0f172a; display: block;" />
+        <img id="detail-image" src="../static/textile.png" alt="Product Image" class="product-detail-image" style="width: 100%; height: 420px; object-fit: cover; object-position: center; border-radius: 6px; background: #0f172a; display: block;" />
       </div>
 
       <!-- Right Card: Matches Exact 444px Height -->
@@ -61,7 +71,7 @@
 
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <a id="detail-whatsapp" href="#" target="_blank" class="btn-primary">Enquire on WhatsApp</a>
-          <a href="contact.html" class="btn-dark">Request Custom Quote</a>
+          <a href="contact.html#enquiry-form" class="btn-dark">Request Custom Quote</a>
         </div>
       </div>
 
@@ -71,8 +81,12 @@
   <!-- Standard Footer -->
   <footer>
     <div class="container">
-      <div>© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
-      <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; width: 100%;">
+        <div><strong>Office:</strong> SF No. 137/2, Site No. 5, Om Sakthi Nagar, Chinnavedampatti, Coimbatore – 641049.<br /><strong>Factory:</strong> SF No. 7/4, Jaganathan Industrial Estate (Chaitanya School Road Last), Chinnavedampatti, Coimbatore – 641049.</div>
+        <div><strong>Factory:</strong> <a href="tel:+919443890118">+91 94438 90118</a><br /><strong>WhatsApp / Quotes:</strong> <a href="tel:+919842243118">+91 98422 43118</a><br /><strong>Office:</strong> <a href="tel:04224722804">0422-4722804</a><br /><a href="mailto:autoplatescbe@gmail.com">autoplatescbe@gmail.com</a></div>
+        <div><strong>Business Hours:</strong> Monday–Saturday, 9:00 AM–6:30 PM<br /><strong>GSTIN:</strong> 33AEXPJ6702K1Z4<br />25+ Years of Excellence</div>
+      </div>
+      <div style="width: 100%; border-top: 1px solid #1e293b; padding-top: 12px;">© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
     </div>
   </footer>
 
@@ -82,7 +96,7 @@
       "textile": {
         category: "Textile Machinery Components",
         title: "Textile Components",
-        image: "/static/textile.png",
+        image: "../static/textile.png",
         desc: "Precision hard-chromium plating and mirror buffing for textile spinning, weaving, and winding components. Designed to resist yarn abrasion and reduce fiber snagging during continuous mill operation.",
         specs: [
           "Treatment: Hard-chromium plating and precision buffing",
@@ -94,7 +108,7 @@
       "compressor": {
         category: "Air & Gas Compressor Parts",
         title: "Compressor Shaft",
-        image: "/static/compressor.png",
+        image: "../static/compressor.png",
         desc: "High-precision hard-chromium plating and cylindrical buffing for rotary and reciprocating compressor shafts help maintain reliable seal contact and reduce journal wear.",
         specs: [
           "Treatment: Uniform hard-chromium plating and precision buffing",
@@ -106,7 +120,7 @@
       "pump-sleeve": {
         category: "Submersible & Centrifugal Pumps",
         title: "Submersible Pump Sleeve",
-        image: "/static/pump-sleeve.png",
+        image: "../static/pump-sleeve.png",
         desc: "Hard-chromium-plated and mirror-buffed pump sleeves help protect submersible motor shafts from abrasive sand, silt, and continuous underwater friction.",
         specs: [
           "Treatment: Dense hard-chromium plating and mirror buffing",
@@ -118,7 +132,7 @@
       "rig-piston": {
         category: "Drilling & Borewell Hydraulic Systems",
         title: "Rig Hydraulic Pistons",
-        image: "/static/piston.png",
+        image: "../static/piston.png",
         desc: "A thick hard-chromium coating and precision buffing help protect borewell rig hydraulic cylinders and piston rods operating under high pressure and harsh outdoor conditions.",
         specs: [
           "Treatment: Heavy-duty hard-chromium plating and precision buffing",
@@ -130,7 +144,7 @@
       "automobile": {
         category: "Automotive & Ancillary Components",
         title: "Automobile Components",
-        image: "/static/automobile.png",
+        image: "../static/automobile.png",
         desc: "Precision hard-chromium plating and buffing for critical automotive parts, including shock absorber rods, kingpins, valve stems, and transmission shafts.",
         specs: [
           "Treatment: Hard-chromium plating and controlled surface buffing",
@@ -142,7 +156,7 @@
       "printing": {
         category: "Printing & Packaging Machinery",
         title: "Printing Machinery",
-        image: "/static/printing.png",
+        image: "../static/printing.png",
         desc: "Mirror buffing and hard-chromium plating for offset, flexographic, and gravure printing cylinders and guide rollers help deliver uniform ink transfer and scratch-free web handling.",
         specs: [
           "Treatment: Optical-grade mirror buffing and hard-chromium plating",
@@ -154,7 +168,7 @@
       "jewellery-dies": {
         category: "Jewellery Making Machinery",
         title: "Jewellery Machine Dies & Spares",
-        image: "/static/jewellery.png",
+        image: "../static/jewellery.png",
         desc: "High-lustre hard-chromium plating and precision buffing for jewellery forming dies, bangle and chain rollers, and other precision spares help produce a bright mirror finish on precious metals.",
         specs: [
           "Treatment: Smooth hard-chromium plating and mirror buffing",
@@ -166,7 +180,7 @@
         "car-wash-plunger": {
         category: "High-Pressure Washing Pumps",
         title: "Car-Wash Plunger",
-        image: "/static/car-wash-plunger.png",
+        image: "../static/car-wash-plunger.png",
         desc: "Precision hard-chromium plating and mirror buffing for plungers used in high-pressure car-wash and industrial triplex pumps. The finish helps resist scoring from high-pressure water and detergent exposure.",
         specs: [
           "Treatment: Hard-chromium plating and mirror buffing",

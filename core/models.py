@@ -16,13 +16,14 @@ class Service(models.Model):
 
     def get_image_url(self):
         if not self.image:
-            return ''
+            return '/static/hard-chrome.png'
         name = str(self.image.name)
-        if name in ['hard-chrome.png', 'buffing.png']:
-            # Keep the service cards on the checked project images and bypass
-            # stale browser copies after the static files are replaced.
-            return f'/static/{name}?v=2'
+        if 'buffing' in name.lower():
+            return '/static/buffing.png'
+        if 'hard-chrome' in name.lower() or 'chrome' in name.lower():
+            return '/static/hard-chrome.png'
         return self.image.url
+
 
 
 
@@ -73,15 +74,29 @@ class Scheme(models.Model):
 
 
 class Enquiry(models.Model):
+    STATUS_CHOICES = [
+        ('received', 'Received'),
+        ('reviewing', 'Reviewing'),
+        ('quote_sent', 'Quote sent'),
+        ('in_progress', 'In progress'),
+        ('completed', 'Completed'),
+        ('closed', 'Closed'),
+    ]
+    reference_code = models.CharField(max_length=24, unique=True, editable=False, blank=True)
     name = models.CharField(max_length=150)
     phone = models.CharField(max_length=30)
+    email = models.EmailField(blank=True)
     company_address = models.TextField(blank=True)
     district = models.CharField(max_length=100, blank=True)
     enquiry_type = models.CharField(max_length=50)
     selected_item = models.CharField(max_length=150)
+    dimensions = models.CharField(max_length=200, blank=True)
+    quantity = models.PositiveIntegerField(blank=True, null=True)
+    plating_thickness = models.CharField(max_length=100, blank=True)
     specifications = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     is_resolved = models.BooleanField(default=False)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='received')
 
     class Meta:
         ordering = ['-created_at']
@@ -89,3 +104,26 @@ class Enquiry(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.selected_item} ({self.phone})"
+
+    def save(self, *args, **kwargs):
+        is_new = self.pk is None
+        super().save(*args, **kwargs)
+        if is_new and not self.reference_code:
+            self.reference_code = f"AP-{self.created_at.year}-{self.pk:06d}"
+            super().save(update_fields=['reference_code'])
+
+
+class CustomerReview(models.Model):
+    name = models.CharField(max_length=100)
+    rating = models.PositiveSmallIntegerField(choices=[(value, f"{value} star{'s' if value != 1 else ''}") for value in range(1, 6)])
+    review = models.TextField(max_length=2000)
+    is_approved = models.BooleanField(default=False, help_text='Only approved reviews appear on the website.')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Customer review'
+        verbose_name_plural = 'Customer reviews'
+
+    def __str__(self):
+        return f"{self.name} - {self.rating}/5"

@@ -757,3 +757,36 @@ video {
   line-height: 1.6;
   margin-bottom: 16px;
 }
+/* =========================================================
+   ZERO WHITE MARGIN & FULL-WIDTH CONTAINER LAYOUT
+   ========================================================= */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #090e1a;
+}
+
+header, section, footer, .top-bar, .dark-industrial-area {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Fill left & right space cleanly across wide laptop screens */
+.container {
+  width: 94% !important;
+  max-width: 1380px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+/* Remove unwanted gap above footer */
+footer {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Service, Product, Scheme, Enquiry
+from .models import Service, Product, Scheme, Enquiry, CustomerReview
 
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):
@@ -19,6 +19,15 @@ class SchemeAdmin(admin.ModelAdmin):
 
 @admin.register(Enquiry)
 class EnquiryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'phone', 'district', 'enquiry_type', 'selected_item', 'created_at', 'is_resolved')
-    list_filter = ('enquiry_type', 'is_resolved', 'created_at')
-    list_editable = ('is_resolved',)
+    list_display = ('reference_code', 'name', 'phone', 'district', 'enquiry_type', 'selected_item', 'quantity', 'status', 'created_at')
+    list_filter = ('enquiry_type', 'status', 'created_at')
+    search_fields = ('reference_code', 'name', 'phone', 'selected_item')
+    list_editable = ('status',)
+
+
+@admin.register(CustomerReview)
+class CustomerReviewAdmin(admin.ModelAdmin):
+    list_display = ('name', 'rating', 'is_approved', 'created_at')
+    list_filter = ('is_approved', 'rating', 'created_at')
+    list_editable = ('is_approved',)
+    search_fields = ('name', 'review')

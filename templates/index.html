@@ -1,22 +1,23 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Auto Plates – House of Plating | Coimbatore</title>
-  <link rel="icon" type="image/png" href="/static/logo.png" />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" type="image/png" href="../static/logo.png" />
+  <link rel="stylesheet" href="../static/style.css" />
 </head>
 <body>
 
-  <!-- Top Info Bar (Office Address & Landline) -->
+  <!-- Top Info Bar: factory, WhatsApp, email, and GSTIN -->
   <div class="top-bar">
-    <div class="container">
-      <div><strong>Office:</strong> SF No. 137/2, Site No. 5, Om Sakthi Nagar, Chinnavedampatti, Coimbatore – 641049 | GSTIN: <span class="gst">33AEXPJ6702K1Z4</span></div>
-      <div>
-        <a href="tel:04224722804">☎ 0422-4722804</a> &nbsp;|&nbsp;
-        <a href="mailto:autoplatescbe@gmail.com">✉ autoplatescbe@gmail.com</a>
-      </div>
+    <div class="container home-topbar">
+      <div class="home-topbar-contact">
+  <a href="mailto:autoplatescbe@gmail.com"><strong>Email:</strong> autoplatescbe@gmail.com</a>
+  <a href="tel:+919443890118"><strong>Factory:</strong> +91 94438 90118</a>
+  <a href="tel:+919842243118"><strong>WhatsApp:</strong> +91 98422 43118</a>
+</div>
+      <div class="home-topbar-gst"><strong>GSTIN:</strong> <span class="gst">33AEXPJ6702K1Z4</span></div>
     </div>
   </div>
 
@@ -24,7 +25,7 @@
   <header>
     <div class="container nav-wrap" style="height: 105px;">
       <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
-        <img src="/static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <img src="../static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
         <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
           Precision Plating. Built to Endure.
         </span>
@@ -44,7 +45,7 @@
   <!-- Unified Hero Banner + 4 Stat Cards on hero-bg.png -->
   <section class="hero" style="
     padding: 64px 0 48px;
-    background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('/static/hero-bg.png');
+    background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('../static/hero-bg.png');
     background-size: cover;
     background-position: center;
   ">
@@ -91,15 +92,16 @@
     </div>
   </section>
 
-    <!-- Dark Industrial Background Wrapper -->
+      <!-- Dark Industrial Background Wrapper -->
   <div class="dark-industrial-area" style="
-    background: linear-gradient(rgba(10, 22, 55, 0.78), rgba(15, 23, 42, 0.85)), url('/static/dark-bg.png');
+    background: linear-gradient(rgba(10, 22, 55, 0.78), rgba(15, 23, 42, 0.85)), url('../static/dark-bg.png');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
   ">
 
-    <!-- Our Services Section (Dynamic from Admin) -->
+
+    <!-- Our Services Section (Connected to Django Admin) -->
     <section class="section" style="padding-bottom: 24px;">
       <div class="container">
         <div class="section-header" style="text-align: left; max-width: 100%; margin-bottom: 28px;">
@@ -110,10 +112,10 @@
           </p>
         </div>
 
-        <div id="home-services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
           {% for s in services %}
           <div style="background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); display: flex; flex-direction: column;">
-            <img src="{{ s.get_image_url }}" alt="{{ s.title }}" style="width: 100%; height: 230px; object-fit: cover; display: block;" />
+            <img src="{{ s.get_image_url }}" onerror="this.src='../static/hard-chrome.png'" alt="{{ s.title }}" style="width: 100%; height: 240px; object-fit: cover; display: block;" />
             <div style="padding: 22px 24px 24px; color: #0f172a;">
               <div class="section-tag">{{ s.subtitle|default:"Core Specialty • 25+ Years Expertise" }}</div>
               <h3 style="color: #0f172a; font-size: 20px; margin: 4px 0 8px;">{{ s.title }}</h3>
@@ -125,6 +127,7 @@
         </div>
       </div>
     </section>
+
 
     <!-- Products Section (Dynamic from Admin) -->
     <section class="section">
@@ -138,15 +141,71 @@
         </div>
 
         <div class="grid-3">
-          {% for p in products %}
-          <a href="product-details.html?item={{ p.slug }}" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
-            <img src="{{ p.get_image_url }}" alt="{{ p.title }}" class="product-split-img" />
+          
+          <a href="product-details.html?item=textile" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/textile.png" alt="Textile Components" class="product-split-img" />
             <div class="product-split-body">
-              <h4>{{ p.title }}</h4>
-              <p>{{ p.short_description }}</p>
+              <h4>Textile Components</h4>
+              <p>Hard-chromium-plated rollers, thread guides, and spinning and weaving machine shafts for continuous, high-speed operation.</p>
             </div>
           </a>
-          {% endfor %}
+          
+          <a href="product-details.html?item=compressor" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/compressor.png" alt="Compressor Shaft" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Compressor Shaft</h4>
+              <p>Precision-ground, hard-chromium-plated compressor shafts designed to reduce seal friction and extend service life.</p>
+            </div>
+          </a>
+          
+          <a href="product-details.html?item=pump-sleeve" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/pump-sleeve.png" alt="Submersible Pump Sleeve" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Submersible Pump Sleeve</h4>
+              <p>Corrosion-resistant, mirror-buffed pump sleeves that protect motor shafts from sand abrasion and continuous underwater wear.</p>
+            </div>
+          </a>
+          
+          <a href="product-details.html?item=rig-piston" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/piston.png" alt="Rig Hydraulic Pistons" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Rig Hydraulic Pistons</h4>
+              <p>Heavy-duty, hard-chromium-plated hydraulic piston rods designed for high pressure, impact loads, and harsh field conditions.</p>
+            </div>
+          </a>
+          
+          <a href="product-details.html?item=automobile" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/automobile.png" alt="Automobile Components" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Automobile Components</h4>
+              <p>Precision hard-chromed shock absorber rods, pins, valves, and engine and transmission components made to meet OEM tolerances.</p>
+            </div>
+          </a>
+          
+          <a href="product-details.html?item=printing" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/printing.png" alt="Printing Machinery" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Printing Machinery</h4>
+              <p>Ultra-smooth, mirror-buffed chrome cylinders and impression rollers that deliver uniform ink transfer and scratch-free printing.</p>
+            </div>
+          </a>
+          
+          <a href="product-details.html?item=jewellery-dies" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/jewellery.png" alt="Jewellery Machine Dies &amp; Spares" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Jewellery Machine Dies &amp; Spares</h4>
+              <p>Mirror-finished, hard-chromium-plated dies, rollers, and precision spares for a bright finish on gold and silver jewellery.</p>
+            </div>
+          </a>
+          
+          <a href="product-details.html?item=car-wash-plunger" class="product-split-card" style="text-decoration: none; color: inherit; display: block;">
+            <img src="../static/car-wash-plunger.png" alt="Car-Wash Plunger" class="product-split-img" />
+            <div class="product-split-body">
+              <h4>Car-Wash Plunger</h4>
+              <p>Mirror-buffed, hard-chromium-plated pump plungers designed to resist high-pressure water, detergents, and wear from continuous reciprocating motion.</p>
+            </div>
+          </a>
+          
         </div>
       </div>
     </section>
@@ -227,30 +286,15 @@
         </h4>
         <p style="line-height: 1.9; color: #cbd5e1; font-size: 13px;">
           ☎ <a href="tel:+919443890118" style="color: #ffffff; font-weight: 700;">+91 94438 90118</a> (Factory)<br />
+          ☎ <a href="tel:+919842243118" style="color: #ffffff; font-weight: 700;">+91 98422 43118</a> (WhatsApp / Quotes)<br />
           ☎ <a href="tel:04224722804" style="color: #ffffff; font-weight: 700;">0422-4722804</a> (Office)<br />
+          <strong>Hours:</strong> Monday–Saturday, 9:00 AM–6:30 PM<br />
           ✉ <a href="mailto:autoplatescbe@gmail.com" style="color: #ffffff;">autoplatescbe@gmail.com</a><br />
           <strong>GSTIN:</strong> <span style="color: #fbbf24; font-family: monospace; font-weight: 700;">33AEXPJ6702K1Z4</span>
         </p>
 
         <!-- Social Media Links Row -->
         <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-          <!-- LinkedIn -->
-          <a href="YOUR_LINKEDIN_LINK" target="_blank" rel="noreferrer" title="LinkedIn Page"
-             style="width: 34px; height: 34px; border-radius: 6px; background: #1e293b; color: #38bdf8; display: flex; align-items: center; justify-content: center; border: 1px solid #334155;">
-            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          </a>
-
-          <!-- Instagram -->
-          <a href="https://www.instagram.com/autoplates._?evlk=MTk4c2xyeGM0c2tpNg%3D%3D" target="_blank" rel="noopener noreferrer" title="Instagram"
-             style="width: 34px; height: 34px; border-radius: 6px; background: #1e293b; color: #f472b6; display: flex; align-items: center; justify-content: center; border: 1px solid #334155;">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-          </a>
-
-          <!-- Facebook -->
-          <a href="YOUR_FACEBOOK_LINK" target="_blank" rel="noreferrer" title="Facebook Page"
-             style="width: 34px; height: 34px; border-radius: 6px; background: #1e293b; color: #60a5fa; display: flex; align-items: center; justify-content: center; border: 1px solid #334155;">
-            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
-          </a>
         </div>
       </div>
 

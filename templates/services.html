@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Services | Hard Chromium Plating &amp; Buffing – Auto Plates</title>
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="../static/style.css" />
   <style>
     /* Service Card with Side Image & Clean Layout */
     .service-feature-card {
@@ -45,11 +45,20 @@
 </head>
 <body>
 
-<!-- Navigation with Taller Header so Slogan Stays Cleanly Inside -->
-    <header>
+      <div class="top-bar">
+  <div class="container home-topbar">
+    <div class="home-topbar-contact">
+  <a href="mailto:autoplatescbe@gmail.com"><strong>Email:</strong> autoplatescbe@gmail.com</a>
+  <a href="tel:+919443890118"><strong>Factory:</strong> +91 94438 90118</a>
+  <a href="tel:+919842243118"><strong>WhatsApp:</strong> +91 98422 43118</a>
+</div>
+    <div class="home-topbar-gst"><strong>GSTIN:</strong> <span class="gst">33AEXPJ6702K1Z4</span></div>
+  </div>
+</div>
+<header>
     <div class="container nav-wrap" style="height: 105px;">
       <a href="index.html" class="logo" style="flex-direction: column; align-items: flex-start; gap: 4px;">
-        <img src="/static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
+        <img src="../static/logo.png" alt="Auto Plates - House of Plating" style="height: 68px; width: 400px; display: block;" />
         <span style="font-size: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.3px;">
           Precision Plating. Built to Endure.
         </span>
@@ -67,7 +76,7 @@
   </header>
 
   <!-- Page Banner with Background Image -->
-  <section class="hero" style="padding: 64px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('/static/dark-bg.png'); background-size: cover; background-position: center;">
+  <section class="hero" style="padding: 64px 0; background: linear-gradient(90deg, rgba(10, 22, 55, 0.90) 0%, rgba(15, 23, 42, 0.72) 100%), url('../static/dark-bg.png'); background-size: cover; background-position: center;">
     <div class="container">
       <span class="badge">25+ Years of Surface Engineering</span>
       <h1>Our Core Services</h1>
@@ -78,6 +87,10 @@
   <!-- Services Section with Industrial Background -->
   <section class="section dark-industrial-area">
     <div class="container" style="display: flex; flex-direction: column; gap: 28px;">
+      <form method="get" action="services.html" class="card catalog-filter-form" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;color:#0f172a;">
+        <div style="flex:1;min-width:220px;"><label for="service-search">Search services</label><input id="service-search" type="search" name="q" value="{{ search_query }}" placeholder="Search by service or capability" /></div>
+        <button class="btn-primary catalog-filter-action" type="submit">Search</button><a class="btn-dark catalog-filter-action" href="services.html">Clear</a>
+      </form>
       
             <!-- Dynamic Services Connected to Django Admin -->
       {% for s in services %}
@@ -95,12 +108,14 @@
             {% endfor %}
           </ul>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="contact.html#enquiry-form" class="btn-dark">Request a Quote</a>
             <a href="whatsapp://send?phone=919842243118&text=Hello%20Auto%20Plates%2C%20I%20need%20a%20quote%20for%20{{ s.title|urlencode }}." class="btn-primary">Enquire via WhatsApp</a>
             <a href="products.html" class="btn-dark">View Plated Products →</a>
           </div>
         </div>
       </div>
       {% endfor %}
+      {% if not services %}<p role="status" class="card" style="color:#0f172a;">No services match your search. Try another term or clear the search.</p>{% endif %}
 
     </div>
   </section>
@@ -109,8 +124,12 @@
   <!-- Standard Footer -->
   <footer>
     <div class="container">
-      <div>© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
-      <div>GSTIN: 33AEXPJ6702K1Z4 | 25+ Years of Excellence</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; width: 100%;">
+        <div><strong>Office:</strong> SF No. 137/2, Site No. 5, Om Sakthi Nagar, Chinnavedampatti, Coimbatore – 641049.<br /><strong>Factory:</strong> SF No. 7/4, Jaganathan Industrial Estate (Chaitanya School Road Last), Chinnavedampatti, Coimbatore – 641049.</div>
+        <div><strong>Factory:</strong> <a href="tel:+919443890118">+91 94438 90118</a><br /><strong>WhatsApp / Quotes:</strong> <a href="tel:+919842243118">+91 98422 43118</a><br /><strong>Office:</strong> <a href="tel:04224722804">0422-4722804</a><br /><a href="mailto:autoplatescbe@gmail.com">autoplatescbe@gmail.com</a></div>
+        <div><strong>Business Hours:</strong> Monday–Saturday, 9:00 AM–6:30 PM<br /><strong>GSTIN:</strong> 33AEXPJ6702K1Z4<br />25+ Years of Excellence</div>
+      </div>
+      <div style="width: 100%; border-top: 1px solid #1e293b; padding-top: 12px;">© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
     </div>
   </footer>
 

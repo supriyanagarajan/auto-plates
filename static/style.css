@@ -19,7 +19,13 @@ a { text-decoration: none; color: inherit; }
   padding: 8px 0;
 }
 .top-bar .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.top-bar span.gst { color: #fbbf24; font-family: monospace; font-weight: bold; }
+.top-bar-gst .container { justify-content: flex-end; }
+.home-topbar { align-items: center; }
+.home-topbar-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0; }
+.home-topbar-contact a + a::before { content: "|"; color: #e2e8f0; font-weight: 400; margin: 0 12px; }
+.home-topbar-gst { margin-left: auto; white-space: nowrap; font-size: 15px; }
+.top-bar-gst .container > div { font-size: 15px; }
+.top-bar span.gst { color: #fbbf24; font-family: monospace; font-weight: bold; font-size: 15px; }
 .top-bar a:hover { color: #fbbf24; }
 
 /* Header & Navigation */
@@ -126,6 +132,27 @@ input, select, textarea {
 }
 label { font-size: 12px; font-weight: 700; color: #334155; }
 
+/* Keep product and service search actions the same size and aligned. */
+.catalog-filter-form input,
+.catalog-filter-form select {
+  margin-bottom: 0;
+}
+.catalog-filter-action {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 104px;
+  width: 104px;
+  height: 42px;
+  padding: 0 16px !important;
+  line-height: 1;
+  text-align: center;
+}
+.catalog-filter-form .catalog-filter-action {
+  display: inline-flex !important;
+}
+
 /* Footer */
 footer {
   background: #020617; color: #94a3b8;
@@ -221,7 +248,7 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
       rgba(15, 23, 42, 0.78) 52%,
       rgba(15, 23, 42, 0.35) 100%
     ),
-    url('/static/hero-bg.png');
+    url('hero-bg.png');
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
@@ -231,7 +258,7 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
 
 /* Dark Industrial Background for the Full Services & Products Area */
 .dark-industrial-area {
-  background: linear-gradient(rgba(10, 22, 55, 0.65), rgba(15, 23, 42, 0.94)), url('/static/dark-bg.png');
+  background: linear-gradient(rgba(10, 22, 55, 0.65), rgba(15, 23, 42, 0.94)), url('dark-bg.png');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -715,4 +742,133 @@ video {
   .scheme-grid-specs {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+}
+
+/* Clean white page surfaces across the site */
+html,
+body {
+  background-color: #ffffff !important;
+}
+
+.review-rating-input {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.review-rating-input input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.review-rating-input label {
+  color: #cbd5e1;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .15s ease, transform .15s ease;
+}
+.review-rating-input label.is-selected,
+.review-rating-input label:hover,
+.review-rating-input label:hover ~ label {
+  color: #f59e0b;
+}
+.review-rating-input input:focus-visible + label {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.form-error {
+  color: #b91c1c;
+  font-size: 12px;
+  margin: -10px 0 12px;
+}
+.review-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.dark-industrial-area,
+.stats-banner {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+.dark-industrial-area h1:not([style*="color"]),
+.dark-industrial-area h2:not([style*="color"]),
+.dark-industrial-area h3:not([style*="color"]),
+.dark-industrial-area h4:not([style*="color"]),
+.dark-industrial-area p:not([style*="color"]),
+.dark-industrial-area label:not([style*="color"]),
+.dark-industrial-area .section-title:not([style*="color"]),
+.dark-industrial-area .section-subtitle:not([style*="color"]) {
+  color: #1e293b !important;
+}
+
+/* Blue title banners across Home, Services, Products, Schemes, and Contact. */
+.hero-with-bg {
+  background-image: linear-gradient(90deg, rgba(10,22,55,.92), rgba(15,23,42,.74)), url('hero-bg.png') !important;
+  color: #ffffff !important;
+}
+.hero-with-bg h1,
+.hero-with-bg p,
+.hero-with-bg .badge {
+  color: #ffffff !important;
+}
+
+/* Keep the industrial photo under a strong blue overlay for readable titles. */
+section.hero[style*="dark-bg.png"] {
+  background-image: linear-gradient(90deg, rgba(10,22,55,.92), rgba(15,23,42,.76)), url('../static/dark-bg.png') !important;
+  color: #ffffff !important;
+}
+section.hero[style*="dark-bg.png"] h1,
+section.hero[style*="dark-bg.png"] p {
+  color: #ffffff !important;
+}
+
+section.hero[style*="hero-bg.png"] {
+  background-image: linear-gradient(90deg, rgba(10,22,55,.92), rgba(15,23,42,.74)), url('../static/hero-bg.png') !important;
+  color: #ffffff !important;
+}
+section.hero[style*="hero-bg.png"] h1,
+section.hero[style*="hero-bg.png"] p {
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   ZERO WHITE MARGIN & FULL-WIDTH CONTAINER LAYOUT
+   ========================================================= */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #090e1a;
+}
+
+header, section, footer, .top-bar, .dark-industrial-area {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Fill left & right space cleanly across wide laptop screens */
+.container {
+  width: 94% !important;
+  max-width: 1380px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+/* Remove unwanted gap above footer */
+footer {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
 }
