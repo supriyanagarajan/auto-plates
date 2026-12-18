@@ -14,7 +14,7 @@
       border-radius: 10px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
     .service-feature-img {
@@ -22,6 +22,7 @@
       height: 100%;
       min-height: 250px;
       object-fit: cover;
+      object-position: center;
       display: block;
       border-right: 4px solid #eab308;
     }
@@ -36,7 +37,10 @@
         grid-template-columns: 1fr;
       }
       .service-feature-img {
-        height: 220px;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 2.2 / 1;
+        object-fit: cover;
         border-right: none;
         border-bottom: 4px solid #eab308;
       }
@@ -127,7 +131,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; width: 100%;">
         <div><strong>Office:</strong> SF No. 137/2, Site No. 5, Om Sakthi Nagar, Chinnavedampatti, Coimbatore – 641049.<br /><strong>Factory:</strong> SF No. 7/4, Jaganathan Industrial Estate (Chaitanya School Road Last), Chinnavedampatti, Coimbatore – 641049.</div>
         <div><strong>Factory:</strong> <a href="tel:+919443890118">+91 94438 90118</a><br /><strong>WhatsApp / Quotes:</strong> <a href="tel:+919842243118">+91 98422 43118</a><br /><strong>Office:</strong> <a href="tel:04224722804">0422-4722804</a><br /><a href="mailto:autoplatescbe@gmail.com">autoplatescbe@gmail.com</a></div>
-        <div><strong>Business Hours:</strong> Monday–Saturday, 9:00 AM–6:30 PM<br /><strong>GSTIN:</strong> 33AEXPJ6702K1Z4<br />25+ Years of Excellence</div>
+        <div><strong>Business Hours:</strong> 24/7<br /><strong>GSTIN:</strong> 33AEXPJ6702K1Z4<br />25+ Years of Excellence</div>
       </div>
       <div style="width: 100%; border-top: 1px solid #1e293b; padding-top: 12px;">© 2026 Auto Plates – House of Plating, Chinnavedampatti, Coimbatore – 641049.</div>
     </div>

@@ -22,7 +22,7 @@ Service.objects.get_or_create(
     title='Industrial Buffing',
     defaults={
         'subtitle': 'Optical Mirror Finishing',
-        'description': 'Precision mechanical and cylindrical mirror buffing for ultra-low surface roughness and extended seal life.',
+        'description': 'Precision mechanical and cylindrical mirror buffing for ultra-low surface roughness and extended steel life.',
         'image': 'buffing.png',
         'highlights': 'Mirror-grade surface finish\nPre- and post-plating buffing\nCylindrical and flat-surface capability',
         'order': 2
